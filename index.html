@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffd9e8">
+<title>For You ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--pink:#ff9fc4;--deep:#e96f9e;--pale:#fff0f6;--ink:#75465b;--white:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Nunito,sans-serif;background-color:#ffe5ef;background-image:radial-gradient(#f5a9c6 1.3px,transparent 1.3px);background-size:18px 18px;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.pixel{font-family:'Press Start 2P',monospace;line-height:1.8}
+.wrap{width:min(920px,92vw);margin:auto;padding:28px 0 55px}
+.top{text-align:center;font-size:10px;color:#b65e83;letter-spacing:1px;margin:5px 0 25px}
+.card{background:rgba(255,250,253,.94);border:3px solid #fff;outline:2px dashed #ef9abd;outline-offset:5px;border-radius:18px;box-shadow:8px 9px 0 #eaa0bd;padding:clamp(20px,5vw,42px);text-align:center}
+h1{font-size:clamp(15px,3vw,22px);color:#d95f91;margin:0 0 14px}
+.sub{font-size:14px;margin:0 0 25px}
+.envelope-area{display:grid;place-items:center;min-height:245px}
+.envelope{position:relative;width:190px;height:128px;background:#f6a9c6;border:3px solid #d9769d;border-radius:7px;box-shadow:5px 6px 0 #e8a0bb;transition:.25s;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#ffd4e4;clip-path:polygon(0 0,50% 58%,100% 0);border-bottom:3px solid #d9769d;z-index:2}
+.envelope:after{content:"";position:absolute;inset:0;background:#f8b8d0;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(1px 2px #d9769d)}
+.envelope:hover{transform:translateY(-7px) rotate(-2deg)}
+.hint{font-size:11px;color:#b65e83;margin-top:16px}
+.hidden{display:none!important}
+.message{max-width:650px;margin:25px auto 0;text-align:left;background:#fff4f8;border:2px dashed #f0a0bf;border-radius:14px;padding:20px;min-height:150px;line-height:1.9;font-size:16px;white-space:pre-wrap}
+.cursor{display:inline-block;width:8px;height:17px;background:#df6d9a;vertical-align:middle;animation:blink .7s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{padding:12px 18px;border-radius:10px;background:#ef8fb4;color:white;font-weight:800;box-shadow:0 4px 0 #cf6d96;transition:.15s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+.btn.alt{background:#fff;color:#c65f8c;border:2px solid #f1a6c3;box-shadow:0 4px 0 #f2c0d3}
+.section{margin-top:38px}
+.section h2{font-size:12px;color:#d45f91;margin:0 0 8px}
+.section p{font-size:13px;margin:0 0 18px}
+.booth{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.camera-box{background:#fff4f8;border:2px dashed #efa3bf;border-radius:14px;padding:12px}
+video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f6d2e0;border-radius:9px;display:block;transform:scaleX(-1)}
+.preview{width:100%;display:block;border-radius:9px;background:#f6d2e0}
+.small{font-size:11px;color:#a76580;line-height:1.6;margin:9px 0}
+input[type=file]{width:100%;font-size:12px;color:#9a5874}
+.strip-wrap{background:#f5a2c2;padding:12px;border:4px solid #fff;border-radius:12px;box-shadow:4px 5px 0 #dc83a8;max-width:310px;margin:0 auto}
+.strip-title{text-align:center;color:#fff;font-size:9px;margin:3px 0 10px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#ffeaf2;padding:8px}
+.slot{aspect-ratio:1/1;background:#f7c8da;border:2px solid white;overflow:hidden;display:grid;place-items:center;color:#bd7894;font-size:10px}
+.slot img{width:100%;height:100%;object-fit:cover}
+.strip-footer{text-align:center;color:white;font-size:9px;margin-top:9px}
+footer{text-align:center;font-size:10px;color:#b56c88;margin-top:35px}
+.spark{position:fixed;pointer-events:none;opacity:.7;animation:float 5s linear infinite}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(300deg)}}
+@media(max-width:650px){.booth{grid-template-columns:1fr}.envelope-area{min-height:210px}.card{padding:22px 17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top pixel">♡ A LITTLE PIXEL SURPRISE ♡</div>
+  <!-- Ganti PASTE_MUSIC_LINK_HERE dengan URL file MP3/audio langsung -->\n  <audio id="bgMusic" loop preload="none"><source src="PASTE_MUSIC_LINK_HERE" type="audio/mpeg"></audio>
+  <main class="card">
+    <div id="intro">
+      <h1 class="pixel">HAPPY BIRTHDAY!</h1>
+      <p class="sub">Ada sesuatu kecil yang ingin kusampaikan untukmu...</p>
+      <div class="envelope-area">
+        <button class="envelope" id="openEnvelope" aria-label="Buka amplop"><span class="seal">♡</span></button>
+      </div>
+      <div class="hint pixel">TAP TO OPEN</div>
+    </div>
+    <div id="letterArea" class="hidden">
+      <h1 class="pixel">A LETTER FOR YOU ♡</h1>
+      <div class="message"><span id="typed"></span><span class="cursor" id="cursor"></span></div>
+      <div class="actions">
+        <button class="btn" id="replay">Baca lagi ↻</button>
+        <button class="btn alt" id="toBooth">Buka photobooth ✿</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="section card" id="boothSection">
+    <h2 class="pixel">✦ BIRTHDAY PHOTOBOOTH ✦</h2>
+    <p>Abadikan momenmu! Ambil 4 foto untuk membuat satu photo strip ulang tahun.</p>
+    <div class="booth">
+      <div class="camera-box">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" class="hidden"></canvas>
+        <div class="actions">
+          <button class="btn" id="startCam">Nyalakan kamera</button>
+          <button class="btn" id="snap">Foto (0/4)</button>
+        </div>
+        <p class="small" id="cameraStatus">Izinkan akses kamera saat browser memintanya. Kamera biasanya memerlukan HTTPS atau localhost.</p>
+        <label class="small" for="upload">Atau pilih foto dari galeri:</label>
+        <input id="upload" type="file" accept="image/*" multiple>
+        <div class="actions"><button class="btn alt" id="reset">Ulangi foto</button></div>
+      </div>
+      <div>
+        <div class="strip-wrap" id="stripWrap">
+          <div class="strip-title pixel">HAPPY B-DAY ♡</div>
+          <div class="strip" id="strip">
+            <div class="slot">PHOTO 1</div><div class="slot">PHOTO 2</div>
+            <div class="slot">PHOTO 3</div><div class="slot">PHOTO 4</div>
+          </div>
+          <div class="strip-footer pixel">BEST DAY EVER ✧</div>
+        </div>
+        <div class="actions"><button class="btn" id="download">Download photo strip ↓</button></div>
+        <p class="small">Hasilnya tersusun menjadi 4 kotak dalam satu bingkai birthday pink.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="pixel">MADE WITH LOVE & PIXELS ♡</footer>
+</div>
+<script>
+const letter = `Happy birthday! ♡
+
+Semoga hari spesial ini dipenuhi hal-hal baik, tawa, dan kebahagiaan. Terima kasih sudah menjadi seseorang yang begitu berharga. Semoga semua harapan baikmu perlahan menjadi nyata, langkahmu selalu dimudahkan, dan kamu selalu dikelilingi orang-orang yang tulus.
+
+Jangan lupa bahagia hari ini, besok, dan seterusnya. You deserve all the good things in this world!
+
+— with love ♡`;
+const intro=document.getElementById('intro'), letterArea=document.getElementById('letterArea');
+const typed=document.getElementById('typed'), cursor=document.getElementById('cursor');
+let typingTimer;
+function typeLetter(){clearInterval(typingTimer);typed.textContent='';cursor.classList.remove('hidden');let i=0;typingTimer=setInterval(()=>{typed.textContent+=letter.charAt(i);i++;if(i>=letter.length){clearInterval(typingTimer);cursor.classList.add('hidden')}},34)}
+document.getElementById('openEnvelope').addEventListener('click',()=>{
+ intro.classList.add('hidden');letterArea.classList.remove('hidden');typeLetter();
+ const music=document.getElementById('bgMusic');
+ if(music.querySelector('source').src.includes('PASTE_MUSIC_LINK_HERE')) return;
+ music.play().catch(()=>{});
+});
+document.getElementById('replay').addEventListener('click',typeLetter);
+document.getElementById('toBooth').addEventListener('click',()=>document.getElementById('boothSection').scrollIntoView({behavior:'smooth'}));
+
+const video=document.getElementById('video'), canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
+const statusEl=document.getElementById('cameraStatus'), snap=document.getElementById('snap');
+let stream=null, photos=[];
+function renderSlots(){
+ const strip=document.getElementById('strip');strip.innerHTML='';
+ for(let i=0;i<4;i++){const slot=document.createElement('div');slot.className='slot';if(photos[i]){const img=document.createElement('img');img.src=photos[i];slot.appendChild(img)}else slot.textContent='PHOTO '+(i+1);strip.appendChild(slot)}
+ snap.textContent=`Foto (${photos.length}/4)`;
+}
+async function startCamera(){
+ try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Browser tidak mendukung akses kamera.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;statusEl.textContent='Kamera aktif! Ambil 4 foto.'}
+ catch(e){statusEl.textContent='Kamera tidak dapat dibuka: '+e.message+' Coba gunakan HTTPS atau pilih foto dari galeri.'}
+}
+document.getElementById('startCam').addEventListener('click',startCamera);
+snap.addEventListener('click',()=>{
+ if(!stream){statusEl.textContent='Nyalakan kamera dulu, atau pilih foto dari galeri.';return}
+ if(photos.length>=4){statusEl.textContent='Sudah ada 4 foto. Tekan Ulangi foto untuk mulai lagi.';return}
+ canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;
+ ctx.save();ctx.translate(canvas.width,0);ctx.scale(-1,1);ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.restore();
+ photos.push(canvas.toDataURL('image/jpeg',.9));renderSlots();
+});
+document.getElementById('upload').addEventListener('change',async e=>{
+ const files=[...e.target.files].slice(0,4-photos.length);
+ for(const file of files){photos.push(await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)}))}
+ renderSlots();statusEl.textContent=`${photos.length} dari 4 foto sudah ditambahkan.`;
+});
+document.getElementById('reset').addEventListener('click',()=>{photos=[];renderSlots();document.getElementById('upload').value='';statusEl.textContent='Foto direset. Silakan mulai lagi.'});
+function roundedRect(c,x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
+document.getElementById('download').addEventListener('click',async()=>{
+ const out=document.createElement('canvas'), c=out.getContext('2d');
+ out.width=900;out.height=1260;c.fillStyle='#f39cbd';c.fillRect(0,0,900,1260);
+ c.strokeStyle='white';c.lineWidth=18;c.strokeRect(16,16,868,1228);
+ c.fillStyle='white';c.textAlign='center';c.font='bold 40px sans-serif';c.fillText('HAPPY BIRTHDAY ♡',450,75);
+ const pad=42,gap=18,top=112,w=(900-pad*2-gap)/2,h=w;
+ for(let i=0;i<4;i++){let x=pad+(i%2)*(w+gap),y=top+Math.floor(i/2)*(h+gap);
+ c.fillStyle='#ffeaf2';c.fillRect(x-8,y-8,w+16,h+16);
+ if(photos[i]){const img=new Image();img.src=photos[i];await new Promise(res=>img.onload=res);let scale=Math.max(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
+ else{c.fillStyle='#f7c8da';c.fillRect(x,y,w,h);c.fillStyle='#b87593';c.font='28px sans-serif';c.fillText('PHOTO '+(i+1),x+w/2,y+h/2)}
+ }
+ c.fillStyle='white';c.font='bold 28px sans-serif';c.fillText('BEST DAY EVER  ✧  WITH LOVE',450,1215);
+ const a=document.createElement('a');a.download='birthday-photobooth.png';a.href=out.toDataURL('image/png');a.click();
+});
+renderSlots();
+for(let i=0;i<10;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✧'][i%3];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*5)+'s';s.style.fontSize=(12+Math.random()*12)+'px';document.body.appendChild(s)}
+</script>
+</body>
+</html>
