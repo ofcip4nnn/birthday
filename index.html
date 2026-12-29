@@ -49,7 +49,7 @@ footer{text-align:center;color:#9b938a;font-size:10px;letter-spacing:.12em;margi
 <body>
 <header><div class="brand">FRAME<small>YOUR LITTLE PHOTO STUDIO</small></div><div class="header-note">A moment, kept forever</div></header>
 <main>
-<section class="intro"><div><div class="eyebrow">ONLINE PHOTOBOOTH · 01</div><h1>Make a little<br>memory.</h1><p>Pilih strip favoritmu, atur mirror, lalu ambil foto. Empat frame atau tiga frame—semua bisa jadi kenangan kecil yang cantik.</p></div></section>
+<section class="intro"><div><div class="eyebrow">ONLINE PHOTOBOOTH · 01</div><h1>Make a little<br>memory.</h1><p>Pilih satu dari 20 strip bertema anjing beagle lucu dan bunga, atur mirror, lalu ambil foto. Foto akan otomatis masuk ke kolase.</p></div></section>
 <div class="layout">
 <section class="panel">
 <div class="panel-head"><strong>01 / Camera studio</strong><span class="status" id="cameraStatus">Kamera belum aktif</span></div>
@@ -63,10 +63,10 @@ footer{text-align:center;color:#9b938a;font-size:10px;letter-spacing:.12em;margi
 </section>
 <aside class="panel">
 <div class="panel-head"><strong>02 / Frame selection</strong><span class="status" id="selectedLabel">01 · Classic</span></div>
-<div class="result"><h3>Find your frame.</h3><p>40 pilihan layout dengan nuansa yang berbeda.</p><div class="selectline" style="margin-bottom:12px">Jumlah foto <select id="shotCount"><option value="3">3 foto</option><option value="4" selected>4 foto</option></select></div><div class="output" id="framePreview" style="min-height:210px"></div></div>
+<div class="result"><h3>Find your frame.</h3><p>20 pilihan layout bertema beagle lucu, bunga, dan paw print.</p><div class="selectline" style="margin-bottom:12px">Jumlah foto <select id="shotCount"><option value="3">3 foto</option><option value="4" selected>4 foto</option></select></div><div class="output" id="framePreview" style="min-height:210px"></div></div>
 </aside>
 </div>
-<section class="gallery"><div class="gallery-top"><div><div class="eyebrow">THE FRAME COLLECTION</div><h2>Choose your mood.</h2></div><span>40 curated layouts</span></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All frames</button><button class="filter" data-filter="minimal">Minimal</button><button class="filter" data-filter="film">Film</button><button class="filter" data-filter="cute">Cute</button><button class="filter" data-filter="retro">Retro</button><button class="filter" data-filter="bold">Bold</button></div><div class="frames" id="frames"></div></section>
+<section class="gallery"><div class="gallery-top"><div><div class="eyebrow">THE FRAME COLLECTION</div><h2>Choose your mood.</h2></div><span>20 floral & puppy layouts</span></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All frames</button><button class="filter" data-filter="minimal">Minimal</button><button class="filter" data-filter="film">Film</button><button class="filter" data-filter="cute">Cute</button><button class="filter" data-filter="retro">Retro</button><button class="filter" data-filter="bold">Bold</button></div><div class="frames" id="frames"></div></section>
 <footer>FRAME PHOTOBOOTH · MADE FOR YOUR MOMENTS</footer>
 </main>
 <script>
@@ -77,12 +77,12 @@ const palettes=[
 ['#f3e8c9','#8c4a2e','#e1b66e'],['#e7edf0','#2d4a5a','#b5c9d3'],['#e5e0f2','#51466d','#c4b7e1'],['#e5eddf','#34513c','#b7c9a8'],
 ['#f4e1d3','#a94d32','#e9b89d'],['#e9e2d8','#3c3934','#c5b8a6']
 ];
-const names=['Sunday Film','Soft Minimal','Cherry Diary','Pink Crush','Old Camera','Blue Hour','Lavender Note','Garden Club','Peachy Day','Mono Mood','Little Star','Café Memory','Summer Check','Love Letter','Vintage Post','Cloud Nine','Berry Pop','Warm Paper','Night Out','Polaroid Days','Retro Bloom','Sweet Sunday','Midnight','Film Archive','Buttercream','Red Velvet','Sage Story','Golden Hour','Picnic Club','Dreamy','Classic Noir','Apricot','Daisy Chain','Date Stamp','Studio 04','Memory Lane','Cocoa','Electric','Soft Grain','Forever'];
-const cats=['film','minimal','cute','retro','bold'];
-const frames=names.map((name,i)=>({name,cat:cats[i%5],bg:palettes[i%10][0],ink:palettes[i%10][1],accent:palettes[i%10][2],style:i%8}));
+const names=['Beagle Bloom','Daisy Day','Puppy Picnic','Flower Notes','Happy Paws','Garden Buddy','Pink Petals','Sunday Snooze','Tulip Story','Paw Parade','Cherry Blossom','Little Daisy','Cloudy Garden','Sweet Peony','Puppy Love','Wildflower Club','Buttercup Film','Cozy Beagle','Rose Garden','Forever Friends'];
+const cats=['cute','cute','retro','minimal','cute','film','cute','retro','minimal','cute','film','cute','minimal','retro','cute','film','retro','cute','minimal','film'];
+const frames=names.map((name,i)=>({name,cat:cats[i],bg:['#fff8ef','#fff1f3','#f7f0df','#fdf7ec','#fceef0'][i%5],ink:['#51433e','#8b4653','#594b43','#76504a','#4d4a42'][i%5],accent:['#e6a9a6','#e7b7a2','#b7c99d','#e9c76e','#d8a6bd'][i%5],style:i%8}));
 function makeStripPreview(f,count,small=false){
  const wrap=document.createElement('div');wrap.style.cssText=`width:${small?'48%':'58%'};height:${small?'100%':'190px'};background:${f.ink};padding:${small?'5px':'9px'};display:flex;flex-direction:column;gap:${small?'4px':'6px'};box-shadow:0 5px 20px #0002;position:relative;`;
- for(let i=0;i<count;i++){let s=document.createElement('div');s.style.cssText=`flex:1;min-height:0;background:${f.bg};border:${f.style%3===0?'2px solid '+f.accent:'1px solid '+f.accent};display:grid;place-items:center;color:${f.ink};font: ${small?'7px':'9px'} Georgia,serif;`;s.textContent=f.style%4===0?'✦':f.style%4===1?'FRAME':f.style%4===2?'♡':'✧';wrap.append(s)}
+ for(let i=0;i<count;i++){let s=document.createElement('div');s.style.cssText=`flex:1;min-height:0;background:${f.bg};border:${f.style%3===0?'2px solid '+f.accent:'1px solid '+f.accent};display:grid;place-items:center;color:${f.ink};font: ${small?'7px':'9px'} Georgia,serif;`;s.textContent=f.style%4===0?'✿':f.style%4===1?'🐾':f.style%4===2?'♡':'🌼';wrap.append(s)}
  return wrap;
 }
 function drawFrames(filter='all'){
@@ -97,15 +97,22 @@ $('#mirror').onchange=()=>video.classList.toggle('no-mirror',!$('#mirror').check
 async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080}},audio:false});video.srcObject=stream;$('#placeholder').style.display='none';$('#cameraStatus').textContent='Kamera aktif';startBtn.textContent='Kamera aktif';startBtn.disabled=true;captureBtn.disabled=false;video.classList.toggle('no-mirror',!$('#mirror').checked)}catch(e){$('#cameraStatus').textContent='Akses kamera ditolak';alert('Kamera tidak dapat diakses. Izinkan akses kamera dan buka website melalui HTTPS atau localhost.');}}
 startBtn.onclick=startCamera;
 function snap(){let c=document.createElement('canvas');c.width=1920;c.height=1080;let ctx=c.getContext('2d');if($('#mirror').checked){ctx.translate(c.width,0);ctx.scale(-1,1)}let vw=video.videoWidth||1920,vh=video.videoHeight||1080,scale=Math.max(c.width/vw,c.height/vh),w=vw*scale,h=vh*scale;ctx.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h);return c}
+function loadPhoto(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+function flower(ctx,x,y,r,color){ctx.save();ctx.translate(x,y);for(let k=0;k<6;k++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.ellipse(0,-r*.62,r*.28,r*.55,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}ctx.beginPath();ctx.arc(0,0,r*.22,0,Math.PI*2);ctx.fillStyle='#e8c66b';ctx.fill();ctx.restore()}
+function paw(ctx,x,y,s,color){ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y+5*s,8*s,7*s,0,0,Math.PI*2);ctx.fill();[[-7,-5],[-2,-10],[4,-10],[9,-5]].forEach(([dx,dy])=>{ctx.beginPath();ctx.arc(x+dx*s,y+dy*s,3*s,0,Math.PI*2);ctx.fill()});ctx.restore()}
 function makeOutput(){
- const f=frames[selected],count=Number($('#shotCount').value),W=900,pad=36,gap=15,shotW=W-pad*2,shotH=shotW*9/16,head=55,foot=48,H=pad+head+count*shotH+(count-1)*gap+foot+pad;
- let c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');x.fillStyle=f.ink;x.fillRect(0,0,W,H);
- x.fillStyle=f.bg;x.font='bold 19px Georgia';x.textAlign='center';x.fillText(f.name.toUpperCase(),W/2,43);
- photos.slice(0,count).forEach((src,i)=>{let im=new Image();im.src=src;let y=pad+head+i*(shotH+gap);x.fillStyle=f.accent;x.fillRect(pad-5,y-5,shotW+10,shotH+10);x.drawImage(im,pad,y,shotW,shotH)});
- x.fillStyle=f.bg;x.font='13px Georgia';x.fillText('A LITTLE MEMORY  ·  FRAME PHOTOBOOTH',W/2,H-22);
- return c;
+ const f=frames[selected],count=Number($('#shotCount').value),W=1000,pad=48,gap=18,shotW=W-pad*2,shotH=shotW*9/16,head=92,foot=66,H=pad+head+count*shotH+(count-1)*gap+foot+pad;
+ let c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');
+ x.fillStyle=f.bg;x.fillRect(0,0,W,H);x.strokeStyle=f.ink;x.lineWidth=7;x.strokeRect(15,15,W-30,H-30);
+ x.fillStyle=f.ink;x.textAlign='center';x.font='bold 27px Georgia';x.fillText(f.name.toUpperCase(),W/2,59);
+ x.font='17px Georgia';x.fillText('a little day full of flowers & paws',W/2,84);
+ for(let y=120;y<H-50;y+=145){flower(x,27,y,13,f.accent);flower(x,W-27,y+35,11,f.accent);paw(x,30,y+65,.8,f.ink);paw(x,W-30,y+95,.8,f.ink)}
+ return Promise.all(photos.slice(0,count).map(loadPhoto)).then(loaded=>{
+   loaded.forEach((im,i)=>{let y=pad+head+i*(shotH+gap);x.fillStyle=f.ink;x.fillRect(pad-8,y-8,shotW+16,shotH+16);x.drawImage(im,pad,y,shotW,shotH);x.strokeStyle=f.accent;x.lineWidth=4;x.strokeRect(pad,y,shotW,shotH);flower(x,pad+22,y+22,10,f.accent);flower(x,pad+shotW-22,y+shotH-22,10,f.accent)});
+   x.fillStyle=f.ink;x.font='16px Georgia';x.textAlign='center';x.fillText('✿  GOOD TIMES, SOFT PAWS  ✿',W/2,H-28);return c;
+ });
 }
-async function updateOutput(){if(photos.length!==Number($('#shotCount').value))return;let c=makeOutput();finalUrl=c.toDataURL('image/png');$('#output').innerHTML='';let im=new Image();im.src=finalUrl;$('#output').append(im);$('#resultInfo').textContent=`Selesai · ${photos.length} foto · ${frames[selected].name}`;$('#downloadBtn').disabled=false;$('#retakeBtn').disabled=false}
+async function updateOutput(){if(photos.length!==Number($('#shotCount').value))return;let c=await makeOutput();finalUrl=c.toDataURL('image/png');$('#output').innerHTML='';let im=new Image();im.src=finalUrl;$('#output').append(im);$('#resultInfo').textContent=`Selesai · ${photos.length} foto · ${frames[selected].name}`;$('#downloadBtn').disabled=false;$('#retakeBtn').disabled=false}
 captureBtn.onclick=async()=>{if(busy||!stream)return;busy=true;photos=[];captureBtn.disabled=true;let count=Number($('#shotCount').value),cd=$('#countdown');for(let i=0;i<count;i++){for(let n=Number($('#timer').value);n>0;n--){cd.style.display='grid';cd.textContent=n;await new Promise(r=>setTimeout(r,1000))}cd.style.display='none';photos.push(snap().toDataURL('image/jpeg',.94));$('#resultInfo').textContent=`Foto ${i+1} dari ${count} berhasil diambil`;if(i<count-1)await new Promise(r=>setTimeout(r,500))}busy=false;captureBtn.disabled=false;await updateOutput()};
 $('#retakeBtn').onclick=()=>{photos=[];finalUrl=null;$('#output').innerHTML='<div class="empty">Ambil foto untuk mengisi strip.</div>';$('#resultInfo').textContent='Siap untuk sesi baru.';$('#downloadBtn').disabled=true;$('#retakeBtn').disabled=true};
 $('#downloadBtn').onclick=()=>{if(!finalUrl)return;let a=document.createElement('a');a.href=finalUrl;a.download='frame-photobooth.png';a.click()};
