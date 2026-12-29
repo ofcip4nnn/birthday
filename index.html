@@ -3,175 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffd9e8">
-<title>For You ♡</title>
+<meta name="theme-color" content="#fff1f3">
+<title>Birthday Gift ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
-:root{--pink:#ff9fc4;--deep:#e96f9e;--pale:#fff0f6;--ink:#75465b;--white:#fffafd}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Nunito,sans-serif;background-color:#ffe5ef;background-image:radial-gradient(#f5a9c6 1.3px,transparent 1.3px);background-size:18px 18px;overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0}
-.pixel{font-family:'Press Start 2P',monospace;line-height:1.8}
-.wrap{width:min(920px,92vw);margin:auto;padding:28px 0 55px}
-.top{text-align:center;font-size:10px;color:#b65e83;letter-spacing:1px;margin:5px 0 25px}
-.card{background:rgba(255,250,253,.94);border:3px solid #fff;outline:2px dashed #ef9abd;outline-offset:5px;border-radius:18px;box-shadow:8px 9px 0 #eaa0bd;padding:clamp(20px,5vw,42px);text-align:center}
-h1{font-size:clamp(15px,3vw,22px);color:#d95f91;margin:0 0 14px}
-.sub{font-size:14px;margin:0 0 25px}
-.envelope-area{display:grid;place-items:center;min-height:245px}
-.envelope{position:relative;width:190px;height:128px;background:#f6a9c6;border:3px solid #d9769d;border-radius:7px;box-shadow:5px 6px 0 #e8a0bb;transition:.25s;cursor:pointer}
-.envelope:before{content:"";position:absolute;inset:0;background:#ffd4e4;clip-path:polygon(0 0,50% 58%,100% 0);border-bottom:3px solid #d9769d;z-index:2}
-.envelope:after{content:"";position:absolute;inset:0;background:#f8b8d0;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
-.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(1px 2px #d9769d)}
-.envelope:hover{transform:translateY(-7px) rotate(-2deg)}
-.hint{font-size:11px;color:#b65e83;margin-top:16px}
-.hidden{display:none!important}
-.message{max-width:650px;margin:25px auto 0;text-align:left;background:#fff4f8;border:2px dashed #f0a0bf;border-radius:14px;padding:20px;min-height:150px;line-height:1.9;font-size:16px;white-space:pre-wrap}
-.cursor{display:inline-block;width:8px;height:17px;background:#df6d9a;vertical-align:middle;animation:blink .7s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.btn{padding:12px 18px;border-radius:10px;background:#ef8fb4;color:white;font-weight:800;box-shadow:0 4px 0 #cf6d96;transition:.15s}
-.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
-.btn.alt{background:#fff;color:#c65f8c;border:2px solid #f1a6c3;box-shadow:0 4px 0 #f2c0d3}
-.section{margin-top:38px}
-.section h2{font-size:12px;color:#d45f91;margin:0 0 8px}
-.section p{font-size:13px;margin:0 0 18px}
-.booth{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.camera-box{background:#fff4f8;border:2px dashed #efa3bf;border-radius:14px;padding:12px}
-video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f6d2e0;border-radius:9px;display:block;transform:scaleX(-1)}
-.preview{width:100%;display:block;border-radius:9px;background:#f6d2e0}
-.small{font-size:11px;color:#a76580;line-height:1.6;margin:9px 0}
-input[type=file]{width:100%;font-size:12px;color:#9a5874}
-.strip-wrap{background:#f5a2c2;padding:12px;border:4px solid #fff;border-radius:12px;box-shadow:4px 5px 0 #dc83a8;max-width:310px;margin:0 auto}
-.strip-title{text-align:center;color:#fff;font-size:9px;margin:3px 0 10px}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#ffeaf2;padding:8px}
-.slot{aspect-ratio:1/1;background:#f7c8da;border:2px solid white;overflow:hidden;display:grid;place-items:center;color:#bd7894;font-size:10px}
-.slot img{width:100%;height:100%;object-fit:cover}
-.strip-footer{text-align:center;color:white;font-size:9px;margin-top:9px}
-footer{text-align:center;font-size:10px;color:#b56c88;margin-top:35px}
-.spark{position:fixed;pointer-events:none;opacity:.7;animation:float 5s linear infinite}
-@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(300deg)}}
-@media(max-width:650px){.booth{grid-template-columns:1fr}.envelope-area{min-height:210px}.card{padding:22px 17px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#e98291;--deep:#d96f82;--pale:#fff1f3;--ink:#30292b;--muted:#887b7e;--line:#f5d9de}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff}
+button,input{font:inherit}button{cursor:pointer}.serif{font-family:'Playfair Display',serif}
+nav{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fffaf9;position:sticky;top:0;z-index:10;border-bottom:1px solid #fae9eb}
+.brand{font:24px 'Playfair Display',serif;white-space:nowrap}.brand span{color:var(--pink);font-size:27px}
+.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:13px;color:#51484a;text-decoration:none}.navlinks a:hover{color:var(--pink)}
+.btn{border:0;border-radius:10px;padding:13px 22px;background:var(--pink);color:white;font-weight:700;box-shadow:0 8px 20px #e9829128;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.outline{background:#fff;color:var(--pink);border:1px solid var(--pink);box-shadow:none}
+.hero{min-height:440px;padding:60px 7%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;background:radial-gradient(circle at 80% 35%,#ffe0e3 0,transparent 35%),linear-gradient(120deg,#fff7f6,#ffedef);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #f5cdd3;border-radius:50%;right:4%;top:20px;opacity:.45}
+.eyebrow{letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-size:11px;font-weight:700}
+h1{font:clamp(42px,5vw,66px)/1.12 'Playfair Display',serif;margin:18px 0;color:#30292b}h1 em{font-style:normal;color:var(--pink)}.hero p{color:#716669;line-height:1.8;max-width:420px;font-size:14px}.hero-art{height:330px;display:grid;place-items:center;position:relative;z-index:1}
+.gift{width:220px;height:180px;background:linear-gradient(145deg,#f9c5c8,#eaa1aa);border-radius:14px;position:relative;transform:rotate(-7deg);box-shadow:0 25px 55px #c87b8540}
+.gift:before{content:"";position:absolute;left:0;right:0;top:35px;height:28px;background:#fff0ed}.gift:after{content:"";position:absolute;top:0;bottom:0;left:96px;width:28px;background:#fff0ed}
+.ribbon{position:absolute;z-index:2;left:74px;top:-42px;width:75px;height:65px;border:13px solid #fff0ed;border-radius:50% 50% 5px 50%;transform:rotate(-22deg)}
+.gift-note{position:absolute;z-index:3;bottom:16px;right:2%;background:#fffaf7;padding:18px 25px;transform:rotate(7deg);box-shadow:0 10px 30px #8f606020;font:19px 'Playfair Display',serif;color:#9c6971}
+.spark{position:absolute;color:#eaa0a9;font-size:27px}.s1{top:30px;left:14%}.s2{right:10%;bottom:35px}.s3{left:3%;bottom:60px}
+.envelope-wrap{padding:74px 20px 80px;text-align:center;background:#fff}
+.envelope{width:190px;height:128px;margin:30px auto 22px;position:relative;background:#f4c5cb;border-radius:7px;box-shadow:0 12px 30px #d58c972b;cursor:pointer;transition:.4s}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9dce0;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.7s;z-index:3;border-radius:7px}
+.envelope:after{content:"";position:absolute;inset:0;background:#edb1bb;clip-path:polygon(0 100%,50% 43%,100% 100%);border-radius:7px}
+.envelope.open:before{transform:rotateX(180deg);z-index:0}
+.letter{position:absolute;left:14px;right:14px;bottom:8px;height:90px;background:white;border-radius:4px;z-index:2;display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:22px;transition:.7s}
+.envelope.open .letter{transform:translateY(-75px)}
+.type-text{min-height:60px;max-width:580px;margin:15px auto;color:#77696c;line-height:1.8;font-size:14px}
+.section{padding:75px 7%;}.section-head{text-align:center;margin-bottom:35px}.section-head h2{font:36px 'Playfair Display',serif;margin:10px 0}.section-head p{color:var(--muted);font-size:14px}
+.booth-section{background:linear-gradient(120deg,#fff0f2,#fff8f7)}.booth-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;max-width:1100px;margin:auto}
+.camera-art{min-height:390px;display:grid;place-items:center;position:relative}
+.mini-camera{width:270px;height:175px;border-radius:18px;background:#fff;border:7px solid #f4e7e7;box-shadow:0 20px 35px #9e66701e;position:relative;display:grid;place-items:center;transform:rotate(-5deg)}
+.lens{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#283d38 0 17%,#182322 19% 38%,#444 41% 48%,#171717 52%);border:8px solid #333;box-shadow:0 0 0 5px #ddd}
+.flash{position:absolute;left:20px;top:20px;width:38px;height:58px;background:#eee;border-radius:6px;border:3px solid #ccc}.shutter{position:absolute;right:24px;top:18px;width:22px;height:22px;border-radius:50%;background:#ec777e}
+.film-deco{position:absolute;width:110px;padding:12px 10px;background:#282326;right:7%;bottom:10px;transform:rotate(5deg);box-shadow:0 15px 30px #0002}
+.film-deco div{height:53px;background:#fff;margin:5px 0;border:3px solid #eee}
+.benefits{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}.benefit{text-align:center;font-size:12px;color:#675b5e}.benefit b{display:grid;place-items:center;width:54px;height:54px;border:1px solid #f2cbd1;border-radius:50%;color:var(--pink);font-size:22px;margin:0 auto 9px;background:#fff}
+.booth-copy h2{font:36px/1.2 'Playfair Display',serif;margin:12px 0}.booth-copy p{color:#786b6e;font-size:14px;line-height:1.8}
+.booth-panel{max-width:950px;margin:42px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 15px 45px #b8788010}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.controls label,.controls button{font-size:13px}
+.upload-label{display:inline-block;padding:11px 16px;border-radius:9px;border:1px solid var(--line);color:#b96070;background:#fff7f8;cursor:pointer}
+input[type=file]{display:none}
+.camera-area{display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:start}
+video{width:100%;max-height:360px;object-fit:cover;background:#241f20;border-radius:12px;display:block}
+.preview-wrap{background:#fff8f8;border-radius:12px;padding:12px;text-align:center}.preview-wrap small{color:var(--muted)}
+.filmstrip{width:100%;max-width:190px;margin:10px auto;background:#252124;padding:12px 10px 15px;position:relative;box-shadow:0 5px 15px #0002}
+.filmstrip:before,.filmstrip:after{content:"";position:absolute;top:10px;bottom:10px;width:8px;background:repeating-linear-gradient(to bottom,#fff 0 12px,transparent 12px 25px);opacity:.95}
+.filmstrip:before{left:1px}.filmstrip:after{right:1px}
+.frame{height:82px;background:#fff;margin:0 8px 9px;overflow:hidden;display:grid;place-items:center;color:#c6b9bb;font:11px 'Playfair Display',serif}
+.frame:last-child{margin-bottom:0}.frame img{width:100%;height:100%;object-fit:cover}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
+footer{padding:35px 7%;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#8c7d80;font-size:12px;background:#fff}
+footer strong{font:21px 'Playfair Display',serif;color:#44383b}
+@media(max-width:760px){nav{height:auto;padding:16px 5%;flex-wrap:wrap;gap:12px}.navlinks{order:3;width:100%;justify-content:space-between;gap:10px}.navlinks a{font-size:11px}.navlinks .hide-mobile{display:none}.hero{grid-template-columns:1fr;padding:55px 7% 35px;text-align:center}.hero p{margin:0 auto 22px}.hero-art{height:230px}.gift{transform:scale(.82) rotate(-7deg)}.section{padding:58px 5%}.booth-grid{grid-template-columns:1fr;gap:20px}.camera-art{min-height:270px}.booth-copy{text-align:center}.benefits{justify-content:center}.camera-area{grid-template-columns:1fr}.preview-wrap{max-width:230px;margin:auto}.section-head h2,.booth-copy h2{font-size:30px}footer{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top pixel">♡ A LITTLE PIXEL SURPRISE ♡</div>
-  <!-- Ganti PASTE_MUSIC_LINK_HERE dengan URL file MP3/audio langsung -->\n  <audio id="bgMusic" loop preload="none"><source src="PASTE_MUSIC_LINK_HERE" type="audio/mpeg"></audio>
-  <main class="card">
-    <div id="intro">
-      <h1 class="pixel">HAPPY BIRTHDAY!</h1>
-      <p class="sub">Ada sesuatu kecil yang ingin kusampaikan untukmu...</p>
-      <div class="envelope-area">
-        <button class="envelope" id="openEnvelope" aria-label="Buka amplop"><span class="seal">♡</span></button>
-      </div>
-      <div class="hint pixel">TAP TO OPEN</div>
-    </div>
-    <div id="letterArea" class="hidden">
-      <h1 class="pixel">A LETTER FOR YOU ♡</h1>
-      <div class="message"><span id="typed"></span><span class="cursor" id="cursor"></span></div>
-      <div class="actions">
-        <button class="btn" id="replay">Baca lagi ↻</button>
-        <button class="btn alt" id="toBooth">Buka photobooth ✿</button>
-      </div>
-    </div>
-  </main>
+<nav>
+  <div class="brand">Birthday Gift <span>♡</span></div>
+  <div class="navlinks">
+    <a href="#home">Home</a><a href="#letter">Surprise</a><a href="#photobooth">Photobooth</a><a href="#footer">Contact</a>
+  </div>
+  <a href="#letter"><button class="btn">Surprise Me ♡</button></a>
+</nav>
 
-  <section class="section card" id="boothSection">
-    <h2 class="pixel">✦ BIRTHDAY PHOTOBOOTH ✦</h2>
-    <p>Abadikan momenmu! Ambil 4 foto untuk membuat satu photo strip ulang tahun.</p>
-    <div class="booth">
-      <div class="camera-box">
-        <video id="video" autoplay playsinline muted></video>
-        <canvas id="canvas" class="hidden"></canvas>
-        <div class="actions">
-          <button class="btn" id="startCam">Nyalakan kamera</button>
-          <button class="btn" id="snap">Foto (0/4)</button>
-        </div>
-        <p class="small" id="cameraStatus">Izinkan akses kamera saat browser memintanya. Kamera biasanya memerlukan HTTPS atau localhost.</p>
-        <label class="small" for="upload">Atau pilih foto dari galeri:</label>
-        <input id="upload" type="file" accept="image/*" multiple>
-        <div class="actions"><button class="btn alt" id="reset">Ulangi foto</button></div>
+<header class="hero" id="home">
+  <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span>
+  <div>
+    <div class="eyebrow">A little something for you</div>
+    <h1>Make Their<br><em>Birthday Special</em></h1>
+    <p>Hari spesial untuk seseorang yang istimewa. Buka kejutan kecil ini dan abadikan momen indahmu dengan photobooth.</p>
+    <a href="#letter"><button class="btn">Open Your Surprise ♡</button></a>
+  </div>
+  <div class="hero-art" aria-label="Ilustrasi hadiah ulang tahun">
+    <div class="gift"><div class="ribbon"></div></div>
+    <div class="gift-note">Happy<br>Birthday ♡</div>
+  </div>
+</header>
+
+<section class="envelope-wrap" id="letter">
+  <div class="eyebrow">A special message</div>
+  <h2 class="serif" style="font-size:34px;margin:10px 0">You have a little letter</h2>
+  <p style="color:#8c7d80;font-size:13px">Tekan amplopnya untuk membuka pesan.</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
+    <div class="letter">For you ♡</div>
+  </div>
+  <div class="type-text" id="typeText" aria-live="polite"></div>
+</section>
+
+<section class="section booth-section" id="photobooth">
+  <div class="booth-grid">
+    <div class="camera-art">
+      <div class="mini-camera"><div class="flash"></div><div class="lens"></div><div class="shutter"></div></div>
+      <div class="film-deco"><div></div><div></div><div></div></div>
+    </div>
+    <div class="booth-copy">
+      <div class="eyebrow">Photobooth</div>
+      <h2>Abadikan Momen<br>Spesialmu</h2>
+      <p>Pilih foto dari galeri atau gunakan kamera. Susun empat foto dalam bingkai film strip bernuansa soft pink, lalu simpan hasilnya.</p>
+      <a href="#booth"><button class="btn">▣ Buka Photobooth</button></a>
+      <div class="benefits">
+        <div class="benefit"><b>♡</b>Bingkai Elegan</div>
+        <div class="benefit"><b>✧</b>Mudah Digunakan</div>
+        <div class="benefit"><b>↓</b>Simpan PNG</div>
       </div>
+    </div>
+  </div>
+
+  <div class="booth-panel" id="booth">
+    <div class="section-head" style="margin-bottom:22px">
+      <div class="eyebrow">Your memory corner</div>
+      <h2 style="font-size:28px">My Birthday Photobooth ♡</h2>
+      <p>Isi empat frame untuk membuat photo strip-mu.</p>
+    </div>
+    <div class="controls">
+      <label class="upload-label" for="photoUpload">＋ Pilih foto</label>
+      <input id="photoUpload" type="file" accept="image/*" multiple>
+      <button class="btn" id="startCamera">Nyalakan kamera</button>
+      <button class="btn outline" id="capture" disabled>Ambil foto</button>
+      <button class="btn outline" id="stopCamera" disabled>Matikan kamera</button>
+      <button class="btn outline" id="download">Download photo strip ↓</button>
+    </div>
+    <div class="camera-area">
       <div>
-        <div class="strip-wrap" id="stripWrap">
-          <div class="strip-title pixel">HAPPY B-DAY ♡</div>
-          <div class="strip" id="strip">
-            <div class="slot">PHOTO 1</div><div class="slot">PHOTO 2</div>
-            <div class="slot">PHOTO 3</div><div class="slot">PHOTO 4</div>
-          </div>
-          <div class="strip-footer pixel">BEST DAY EVER ✧</div>
+        <video id="video" autoplay playsinline muted></video>
+        <div class="status" id="status">Pilih foto dari galeri atau nyalakan kamera untuk mulai.</div>
+      </div>
+      <div class="preview-wrap">
+        <small>PREVIEW PHOTO STRIP</small>
+        <div class="filmstrip" id="filmstrip">
+          <div class="frame">PHOTO 01</div><div class="frame">PHOTO 02</div><div class="frame">PHOTO 03</div><div class="frame">PHOTO 04</div>
         </div>
-        <div class="actions"><button class="btn" id="download">Download photo strip ↓</button></div>
-        <p class="small">Hasilnya tersusun menjadi 4 kotak dalam satu bingkai birthday pink.</p>
+        <small>birthday memories ♡</small>
       </div>
     </div>
-  </section>
-  <footer class="pixel">MADE WITH LOVE & PIXELS ♡</footer>
-</div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div><strong>Birthday Gift ♡</strong><p style="margin:7px 0 0">Buat setiap ulang tahun menjadi lebih bermakna.</p></div>
+  <div>Made with love · Have a lovely birthday ♡</div>
+</footer>
+
 <script>
-const letter = `Happy birthday! ♡
-
-Semoga hari spesial ini dipenuhi hal-hal baik, tawa, dan kebahagiaan. Terima kasih sudah menjadi seseorang yang begitu berharga. Semoga semua harapan baikmu perlahan menjadi nyata, langkahmu selalu dimudahkan, dan kamu selalu dikelilingi orang-orang yang tulus.
-
-Jangan lupa bahagia hari ini, besok, dan seterusnya. You deserve all the good things in this world!
-
-— with love ♡`;
-const intro=document.getElementById('intro'), letterArea=document.getElementById('letterArea');
-const typed=document.getElementById('typed'), cursor=document.getElementById('cursor');
-let typingTimer;
-function typeLetter(){clearInterval(typingTimer);typed.textContent='';cursor.classList.remove('hidden');let i=0;typingTimer=setInterval(()=>{typed.textContent+=letter.charAt(i);i++;if(i>=letter.length){clearInterval(typingTimer);cursor.classList.add('hidden')}},34)}
-document.getElementById('openEnvelope').addEventListener('click',()=>{
- intro.classList.add('hidden');letterArea.classList.remove('hidden');typeLetter();
- const music=document.getElementById('bgMusic');
- if(music.querySelector('source').src.includes('PASTE_MUSIC_LINK_HERE')) return;
- music.play().catch(()=>{});
-});
-document.getElementById('replay').addEventListener('click',typeLetter);
-document.getElementById('toBooth').addEventListener('click',()=>document.getElementById('boothSection').scrollIntoView({behavior:'smooth'}));
-
-const video=document.getElementById('video'), canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
-const statusEl=document.getElementById('cameraStatus'), snap=document.getElementById('snap');
-let stream=null, photos=[];
-function renderSlots(){
- const strip=document.getElementById('strip');strip.innerHTML='';
- for(let i=0;i<4;i++){const slot=document.createElement('div');slot.className='slot';if(photos[i]){const img=document.createElement('img');img.src=photos[i];slot.appendChild(img)}else slot.textContent='PHOTO '+(i+1);strip.appendChild(slot)}
- snap.textContent=`Foto (${photos.length}/4)`;
+const envelope=document.getElementById('envelope');
+const typeText=document.getElementById('typeText');
+const message="Happy birthday! Semoga hari ini dipenuhi kebahagiaan, tawa, dan hal-hal kecil yang membuatmu tersenyum. Terima kasih sudah menjadi seseorang yang istimewa. Jangan lupa abadikan momen indahmu hari ini. You deserve all the happiness. ♡";
+let opened=false;
+function openLetter(){
+  if(opened)return; opened=true; envelope.classList.add('open');
+  let i=0; const timer=setInterval(()=>{typeText.textContent=message.slice(0,++i);if(i>=message.length)clearInterval(timer)},38);
 }
-async function startCamera(){
- try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Browser tidak mendukung akses kamera.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;statusEl.textContent='Kamera aktif! Ambil 4 foto.'}
- catch(e){statusEl.textContent='Kamera tidak dapat dibuka: '+e.message+' Coba gunakan HTTPS atau pilih foto dari galeri.'}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+
+const video=document.getElementById('video'), upload=document.getElementById('photoUpload');
+const filmstrip=document.getElementById('filmstrip'), statusEl=document.getElementById('status');
+const startBtn=document.getElementById('startCamera'), captureBtn=document.getElementById('capture'), stopBtn=document.getElementById('stopCamera');
+let stream=null, photos=[null,null,null,null];
+function updatePreview(){
+  filmstrip.innerHTML='';
+  photos.forEach((src,i)=>{
+    const frame=document.createElement('div');frame.className='frame';
+    if(src){const img=document.createElement('img');img.src=src;frame.appendChild(img)}
+    else frame.textContent='PHOTO 0'+(i+1);
+    filmstrip.appendChild(frame);
+  });
 }
-document.getElementById('startCam').addEventListener('click',startCamera);
-snap.addEventListener('click',()=>{
- if(!stream){statusEl.textContent='Nyalakan kamera dulu, atau pilih foto dari galeri.';return}
- if(photos.length>=4){statusEl.textContent='Sudah ada 4 foto. Tekan Ulangi foto untuk mulai lagi.';return}
- canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;
- ctx.save();ctx.translate(canvas.width,0);ctx.scale(-1,1);ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.restore();
- photos.push(canvas.toDataURL('image/jpeg',.9));renderSlots();
+function addPhoto(src){
+  const index=photos.findIndex(p=>!p);
+  if(index===-1){photos=[src,null,null,null]}else photos[index]=src;
+  updatePreview();
+}
+upload.addEventListener('change',e=>{
+  const files=Array.from(e.target.files||[]).slice(0,4);
+  if(!files.length)return;
+  photos=[null,null,null,null];
+  files.forEach((file,i)=>{const reader=new FileReader();reader.onload=()=>{photos[i]=reader.result;updatePreview()};reader.readAsDataURL(file)});
+  statusEl.textContent=`${files.length} foto dipilih.`;
 });
-document.getElementById('upload').addEventListener('change',async e=>{
- const files=[...e.target.files].slice(0,4-photos.length);
- for(const file of files){photos.push(await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)}))}
- renderSlots();statusEl.textContent=`${photos.length} dari 4 foto sudah ditambahkan.`;
+startBtn.addEventListener('click',async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    video.srcObject=stream;captureBtn.disabled=false;stopBtn.disabled=false;
+    statusEl.textContent='Kamera aktif. Tekan “Ambil foto” untuk mengisi frame.';
+  }catch(err){statusEl.textContent='Kamera tidak bisa dibuka. Izinkan akses kamera atau pilih foto dari galeri.'}
 });
-document.getElementById('reset').addEventListener('click',()=>{photos=[];renderSlots();document.getElementById('upload').value='';statusEl.textContent='Foto direset. Silakan mulai lagi.'});
-function roundedRect(c,x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
-document.getElementById('download').addEventListener('click',async()=>{
- const out=document.createElement('canvas'), c=out.getContext('2d');
- out.width=900;out.height=1260;c.fillStyle='#f39cbd';c.fillRect(0,0,900,1260);
- c.strokeStyle='white';c.lineWidth=18;c.strokeRect(16,16,868,1228);
- c.fillStyle='white';c.textAlign='center';c.font='bold 40px sans-serif';c.fillText('HAPPY BIRTHDAY ♡',450,75);
- const pad=42,gap=18,top=112,w=(900-pad*2-gap)/2,h=w;
- for(let i=0;i<4;i++){let x=pad+(i%2)*(w+gap),y=top+Math.floor(i/2)*(h+gap);
- c.fillStyle='#ffeaf2';c.fillRect(x-8,y-8,w+16,h+16);
- if(photos[i]){const img=new Image();img.src=photos[i];await new Promise(res=>img.onload=res);let scale=Math.max(w/img.width,h/img.height),iw=img.width*scale,ih=img.height*scale;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
- else{c.fillStyle='#f7c8da';c.fillRect(x,y,w,h);c.fillStyle='#b87593';c.font='28px sans-serif';c.fillText('PHOTO '+(i+1),x+w/2,y+h/2)}
- }
- c.fillStyle='white';c.font='bold 28px sans-serif';c.fillText('BEST DAY EVER  ✧  WITH LOVE',450,1215);
- const a=document.createElement('a');a.download='birthday-photobooth.png';a.href=out.toDataURL('image/png');a.click();
+captureBtn.addEventListener('click',()=>{
+  if(!stream)return;
+  const canvas=document.createElement('canvas');
+  const w=video.videoWidth||640,h=video.videoHeight||480;
+  canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(video,0,0,w,h);
+  addPhoto(canvas.toDataURL('image/jpeg',.92));
+  statusEl.textContent=`Foto berhasil diambil (${photos.filter(Boolean).length}/4).`;
 });
-renderSlots();
-for(let i=0;i<10;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✧'][i%3];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*5)+'s';s.style.fontSize=(12+Math.random()*12)+'px';document.body.appendChild(s)}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}captureBtn.disabled=true;stopBtn.disabled=true}
+stopBtn.addEventListener('click',stopCamera);
+document.getElementById('download').addEventListener('click',()=>{
+  if(!photos.some(Boolean)){statusEl.textContent='Isi minimal satu frame terlebih dahulu.';return}
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  canvas.width=720;canvas.height=1780;
+  ctx.fillStyle='#292326';ctx.fillRect(0,0,720,1780);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 34px Georgia';ctx.fillText('birthday memories ♡',360,62);
+  const x=78,y0=100,w=564,h=390,gap=22;
+  let loaded=0;
+  photos.forEach((src,i)=>{
+    const y=y0+i*(h+gap);
+    ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+    if(!src){ctx.fillStyle='#fcecef';ctx.fillRect(x+10,y+10,w-20,h-20);ctx.fillStyle='#c58b95';ctx.font='26px Georgia';ctx.fillText('PHOTO 0'+(i+1),360,y+205);done();return}
+    const img=new Image();
+    img.onload=()=>{
+      const scale=Math.max((w-20)/img.width,(h-20)/img.height);
+      const sw=(w-20)/scale,sh=(h-20)/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+      ctx.save();ctx.beginPath();ctx.rect(x+10,y+10,w-20,h-20);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x+10,y+10,w-20,h-20);ctx.restore();done();
+    };
+    img.onerror=done;img.src=src;
+  });
+  function done(){loaded++;if(loaded===4){ctx.fillStyle='#f6cbd2';ctx.textAlign='center';ctx.font='24px Georgia';ctx.fillText('made with love  •  happy birthday',360,1750);const a=document.createElement('a');a.download='birthday-photostrip.png';a.href=canvas.toDataURL('image/png');a.click();statusEl.textContent='Photo strip berhasil disimpan! ♡'}}
+});
 </script>
 </body>
 </html>
