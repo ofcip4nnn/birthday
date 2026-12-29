@@ -4,208 +4,493 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photobooth Studio</title>
+<title>Lovely Photobooth</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#f8f5f2;
- color:#39332f;
- font-family:Arial,sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #e9a8b8;
+  --dark: #493b43;
+  --soft: #fff5f7;
+  --line: #f0dce2;
+  --white: #fff;
 }
-header{
- text-align:center;
- padding:28px 15px;
+
+* {
+  box-sizing: border-box;
 }
-header h1{
- font-family:Georgia,serif;
- font-size:30px;
- letter-spacing:3px;
- margin:0;
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: #fff8fa;
 }
-header h1 span{color:#bd8c91}
-header p{font-size:11px;letter-spacing:3px;color:#9b8985}
-.container{max-width:850px;margin:auto;padding:12px}
-.steps{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:5px;
- margin-bottom:20px;
+
+button, select {
+  font-family: inherit;
 }
-.step{
- background:#eee7e2;
- padding:13px 4px;
- text-align:center;
- border-radius:9px;
- font-size:10px;
- cursor:pointer;
- border:1px solid transparent;
+
+button {
+  cursor: pointer;
 }
-.step.active{
- background:#b98e91;
- color:white;
+
+header {
+  text-align: center;
+  padding: 28px 15px 15px;
 }
-.panel{
- background:white;
- border-radius:17px;
- padding:18px;
- margin-bottom:15px;
- box-shadow:0 5px 25px #79615b0c;
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin: 0;
+  color: #bd8295;
 }
-h2{font-family:Georgia,serif;font-size:21px}
-video{
- width:100%;
- aspect-ratio:16/9;
- object-fit:cover;
- background:#222;
- border-radius:12px;
+
+header p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a58b95;
 }
-button,select{
- font-family:inherit;
- cursor:pointer;
+
+.container {
+  width: min(1100px, 94%);
+  margin: auto;
+  padding-bottom: 45px;
 }
-button{
- border:0;
- border-radius:10px;
- padding:12px 15px;
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 22px 0;
 }
-.primary{background:#b98e91;color:white}
-.secondary{background:#f1eae7;color:#544746}
-.full{width:100%}
-.controls{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin:12px 0;
+
+.step {
+  padding: 13px 5px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  text-align: center;
+  background: white;
+  color: #a88c97;
+  font-size: 12px;
+  transition: .2s;
 }
-select{
- width:100%;
- padding:12px;
- border:1px solid #e5dcd7;
- border-radius:9px;
- background:white;
+
+.step strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
-label{font-size:12px}
-.camera-status{
- font-size:12px;
- color:#998984;
- margin:10px 0;
+
+.step.active {
+  background: #f5dce4;
+  color: #87576a;
+  border-color: #e7b8c7;
 }
-#countdown{
- position:absolute;
- inset:0;
- display:none;
- align-items:center;
- justify-content:center;
- background:#0006;
- color:white;
- font-size:90px;
- font-weight:bold;
- border-radius:12px;
+
+.page {
+  display: none;
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #d9aab51a;
 }
-.camera-wrap{position:relative}
-.thumbnails{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
- margin:15px 0;
+
+.page.active {
+  display: block;
 }
-.thumbnails img{
- width:100%;
- aspect-ratio:16/9;
- object-fit:cover;
- border-radius:7px;
+
+.heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 0 0 8px;
 }
-.hidden{display:none!important}
-.filter-grid,.design-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
+
+.subheading {
+  font-size: 13px;
+  color: #a18c95;
+  margin-bottom: 22px;
 }
-@media(min-width:600px){
- .filter-grid{grid-template-columns:repeat(5,1fr)}
- .design-grid{grid-template-columns:repeat(5,1fr)}
+
+.camera-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(210px, .8fr);
+  gap: 22px;
+  align-items: start;
 }
-.choice{
- border:2px solid transparent;
- background:white;
- border-radius:10px;
- overflow:hidden;
- padding:0;
- border:1px solid #eee5e0;
+
+.camera-wrap {
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+  background: #292329;
+  border-radius: 17px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 9;
 }
-.choice.active{border:2px solid #b98e91}
-.swatch{
- height:65px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:28px;
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(1);
 }
-.choice small{
- display:block;
- padding:8px 3px;
- font-size:10px;
+
+.camera-wrap.mirror #video {
+  transform: scaleX(-1);
 }
-.preview-grid{
- display:grid;
- grid-template-columns:1fr;
- gap:8px;
+
+#countdown {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 4px 20px #000;
+  background: #0003;
 }
-.preview-grid img{
- width:100%;
- aspect-ratio:16/9;
- object-fit:cover;
- border-radius:7px;
+
+#cameraMessage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-size: 13px;
 }
-.preview-title{
- font-family:Georgia,serif;
- margin-bottom:12px;
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
 }
-.category-tabs{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
- margin:15px 0;
+
+.side-panel {
+  padding: 17px;
+  background: var(--soft);
+  border-radius: 15px;
 }
-.category-tabs button.active{background:#b98e91;color:white}
-.collage-preview{
- width:min(100%,360px);
- margin:auto;
- padding:15px;
- display:flex;
- flex-direction:column;
- gap:10px;
- align-items:stretch;
- border-radius:5px;
+
+.side-panel h3 {
+  margin-top: 0;
+  font-size: 14px;
 }
-.collage-preview img{
- width:100%;
- aspect-ratio:16/9;
- object-fit:cover;
- border:5px solid white;
+
+label {
+  display: block;
+  font-size: 12px;
+  margin: 13px 0 7px;
+  color: #8d737f;
 }
-.collage-title{
- text-align:center;
- font-family:Georgia,serif;
- font-style:italic;
- padding:5px;
+
+select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--dark);
 }
-#resultCanvas{
- display:block;
- width:auto;
- max-width:100%;
- max-height:650px;
- margin:auto;
- border-radius:5px;
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: 600;
+  font-size: 12px;
+  background: #f3dce4;
+  color: #87576a;
+  transition: .2s;
 }
-footer{
- text-align:center;
- font-size:10px;
- color:#a99992;
- padding:25px;
- letter-spacing:2px;
+
+.btn:hover {
+  filter: brightness(.97);
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: #c98da2;
+  color: white;
+}
+
+.btn.dark {
+  background: #594650;
+  color: white;
+}
+
+.btn.outline {
+  border: 1px solid #e8cbd5;
+  background: white;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.photo-count {
+  font-size: 13px;
+  color: #a18190;
+  margin-top: 13px;
+}
+
+.photo-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.thumb {
+  background: #f8edf1;
+  border: 1px dashed #dfb9c7;
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b69ba6;
+  font-size: 12px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 12px;
+}
+
+.filter-card {
+  padding: 7px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  text-align: center;
+  color: #806875;
+  font-size: 11px;
+}
+
+.filter-card.selected {
+  border-color: #ce91a7;
+  background: #fff4f7;
+}
+
+.filter-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.design-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.design-tabs button,
+.layout-tabs button {
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: white;
+  color: #9b7f8c;
+  font-size: 12px;
+}
+
+.design-tabs button.active,
+.layout-tabs button.active {
+  background: #f3dce4;
+  color: #87576a;
+  border-color: #e5b7c6;
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 11px;
+}
+
+.design-card {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 6px;
+  background: #fff8fa;
+  color: #876c78;
+  font-size: 10px;
+  text-align: center;
+}
+
+.design-card.selected {
+  border-color: #ce91a7;
+  background: #fff0f4;
+}
+
+.design-swatch {
+  height: 72px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.layout-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0 22px;
+}
+
+.preview-area {
+  background: #fff7f9;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.preview-area h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+#collagePreview {
+  margin: auto;
+  max-width: 310px;
+}
+
+.preview-collage {
+  padding: 15px;
+  display: grid;
+  gap: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-collage.vertical {
+  grid-template-columns: 1fr;
+}
+
+.preview-collage.grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.preview-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px #0002;
+}
+
+.preview-footer {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: #805f6d;
+  padding: 12px 0 3px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.download-area {
+  text-align: center;
+}
+
+.download-area canvas {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin: 18px auto;
+  box-shadow: 0 5px 25px #0002;
+}
+
+.status {
+  font-size: 12px;
+  color: #a18792;
+  margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  header h1 {
+    font-size: 29px;
+  }
+
+  .page {
+    padding: 16px;
+  }
+
+  .camera-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-wrap {
+    max-width: 460px;
+  }
+
+  .side-panel {
+    max-width: 460px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .steps {
+    gap: 5px;
+  }
+
+  .step {
+    font-size: 10px;
+    padding: 10px 2px;
+  }
+
+  .step strong {
+    font-size: 11px;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+
+  .photo-thumbnails {
+    gap: 5px;
+  }
 }
 </style>
 </head>
@@ -213,706 +498,789 @@ footer{
 <body>
 
 <header>
- <h1>PHOTO<span>BOOTH.</span></h1>
- <p>YOUR LITTLE MEMORY STUDIO ♡</p>
+  <h1>Lovely Photobooth ♡</h1>
+  <p>CAPTURE YOUR LOVELY MOMENTS</p>
 </header>
 
 <div class="container">
 
-<nav class="steps">
- <button class="step active" data-step="0">01 : FOTO</button>
- <button class="step" data-step="1">02 : FILTER</button>
- <button class="step" data-step="2">03 : KOLASE</button>
- <button class="step" data-step="3">04 : DOWNLOAD</button>
-</nav>
+  <div class="steps">
+    <div class="step active" data-step="0">
+      <strong>01 : Foto</strong>Camera
+    </div>
+    <div class="step" data-step="1">
+      <strong>02 : Filter</strong>Effects
+    </div>
+    <div class="step" data-step="2">
+      <strong>03 : Kolase</strong>Design
+    </div>
+    <div class="step" data-step="3">
+      <strong>04 : Download</strong>Save
+    </div>
+  </div>
 
-<!-- 01 FOTO -->
-<section id="page0">
+  <!-- PAGE 1: CAMERA -->
+  <section class="page active" id="page0">
+    <h2 class="heading">Let's Take Photos!</h2>
+    <p class="subheading">Siapkan pose terbaikmu dan abadikan momenmu ♡</p>
 
-<div class="panel">
- <h2>01 — Camera Room</h2>
+    <div class="camera-layout">
+      <div>
+        <div class="camera-wrap mirror" id="cameraWrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="cameraMessage">Tekan tombol mulai kamera untuk memulai ♡</div>
+          <div id="countdown">3</div>
+        </div>
 
- <div class="camera-wrap">
-  <video id="video" autoplay muted playsinline></video>
-  <div id="countdown"></div>
- </div>
+        <div class="controls">
+          <button class="btn primary" id="startCamera">Mulai Kamera</button>
+          <button class="btn outline" id="mirrorBtn">Mirror: ON</button>
+          <button class="btn outline" id="switchCamera">Ganti Kamera</button>
+        </div>
 
- <div class="camera-status" id="status">
-  Aktifkan kamera untuk mulai.
- </div>
+        <div class="photo-count" id="photoCountText">
+          Foto terkumpul: 0 / 4
+        </div>
 
- <div class="controls">
-  <button class="primary" id="start">◉ Aktifkan Kamera</button>
-  <button class="secondary" id="stop">Matikan Kamera</button>
- </div>
+        <div class="photo-thumbnails" id="thumbnails">
+          <div class="thumb">Foto 1</div>
+          <div class="thumb">Foto 2</div>
+          <div class="thumb">Foto 3</div>
+          <div class="thumb">Foto 4</div>
+        </div>
 
- <div class="controls">
-  <label>
-   Mode Kamera
-   <select id="mirror">
-    <option value="mirror">Mirror</option>
-    <option value="normal">No Mirror</option>
-   </select>
-  </label>
+        <div class="controls">
+          <button class="btn primary" id="takePhoto">Ambil Foto ♡</button>
+          <button class="btn outline" id="retakeAll">Ulangi Semua</button>
+        </div>
+      </div>
 
-  <label>
-   Jumlah Foto
-   <select id="photoCount">
-    <option value="3">3 Foto</option>
-    <option value="4">4 Foto</option>
-   </select>
-  </label>
- </div>
+      <div class="side-panel">
+        <h3>Camera Settings</h3>
 
- <button class="primary full" id="shoot">
-  ◉ TAKE PHOTO — 3s
- </button>
+        <label>Countdown</label>
+        <select id="countdownSelect">
+          <option value="3">3 Detik</option>
+          <option value="5">5 Detik</option>
+          <option value="10">10 Detik</option>
+          <option value="0">Tanpa Countdown</option>
+        </select>
 
- <h3>Captured Photos</h3>
- <div class="thumbnails" id="thumbs"></div>
+        <label>Camera Ratio</label>
+        <select disabled>
+          <option>16 : 9 Landscape</option>
+        </select>
 
- <button class="secondary full" id="clear">
-  Hapus Semua Foto
- </button>
+        <label>Camera Quality</label>
+        <select disabled>
+          <option>Full HD (Jika didukung kamera)</option>
+        </select>
+
+        <p class="status">
+          Kamu perlu mengambil tepat 4 foto untuk membuat kolase.
+        </p>
+
+        <button class="btn primary full" id="toFilter" disabled>
+          Lanjut ke Filter →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: FILTER -->
+  <section class="page" id="page1">
+    <h2 class="heading">Choose Your Filter</h2>
+    <p class="subheading">Pilih suasana foto yang kamu suka.</p>
+
+    <div class="filter-grid" id="filterGrid"></div>
+
+    <div class="action-row">
+      <button class="btn outline" data-back="0">← Kembali</button>
+      <button class="btn primary" id="toCollage">Lanjut ke Kolase →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: COLLAGE -->
+  <section class="page" id="page2">
+    <h2 class="heading">Choose Your Collage</h2>
+    <p class="subheading">Pilih desain dan susunan foto favoritmu ♡</p>
+
+    <div class="design-tabs">
+      <button class="active" id="gradientTab">01. Gradient & Color</button>
+      <button id="motifTab">02. Cute Motifs</button>
+    </div>
+
+    <div class="design-grid" id="designGrid"></div>
+
+    <h3 class="heading" style="font-size:19px;margin-top:28px">
+      Choose Layout
+    </h3>
+
+    <div class="layout-tabs">
+      <button id="verticalLayout" class="active">
+        4 FOTO KE BAWAH
+      </button>
+      <button id="gridLayout">
+        2 KIRI × 2 KANAN
+      </button>
+    </div>
+
+    <div class="preview-area">
+      <h3>Collage Preview ♡</h3>
+      <div id="collagePreview"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn outline" data-back="1">← Kembali</button>
+      <button class="btn primary" id="toDownload">Buat Kolase →</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4: DOWNLOAD -->
+  <section class="page" id="page3">
+    <h2 class="heading">Your Lovely Memories!</h2>
+    <p class="subheading">Kolase kamu sudah siap. Simpan hasilnya ♡</p>
+
+    <div class="download-area">
+      <canvas id="resultCanvas"></canvas>
+      <p class="status" id="downloadStatus">Kolase berhasil dibuat!</p>
+
+      <button class="btn primary" id="downloadBtn">
+        Download PNG ♡
+      </button>
+
+      <button class="btn outline" id="restartBtn" style="margin-top:10px">
+        Buat Kolase Baru
+      </button>
+    </div>
+
+    <div class="action-row">
+      <button class="btn outline" data-back="2">← Kembali ke Kolase</button>
+    </div>
+  </section>
+
 </div>
-</section>
-
-<!-- 02 FILTER -->
-<section id="page1" class="hidden">
-
-<div class="panel">
- <h2>02 — Camera Filters</h2>
- <p style="font-size:12px;color:#998984">
-  Pilih filter dan lihat hasil foto secara langsung.
- </p>
-
- <div class="filter-grid" id="filters"></div>
-</div>
-
-<div class="panel">
- <h3 class="preview-title">♡ Live Filter Preview</h3>
- <div id="filterPreview" class="preview-grid">
-  Ambil foto terlebih dahulu.
- </div>
-</div>
-
-</section>
-
-<!-- 03 KOLASE -->
-<section id="page2" class="hidden">
-
-<div class="panel">
- <h2>03 — Choose Your Collage</h2>
-
- <div class="category-tabs">
-  <button class="active" id="gradientTab">
-   50 COLORS
-  </button>
-  <button id="motifTab">
-   50 MOTIFS
-  </button>
- </div>
-
- <p id="categoryTitle" style="font-size:12px;color:#998984">
-  Gradient Collection
- </p>
-
- <div class="design-grid" id="designs"></div>
-</div>
-
-<div class="panel">
- <h3 class="preview-title">♡ Live Collage Preview</h3>
-
- <div id="collagePreview">
-  Ambil foto terlebih dahulu.
- </div>
-
- <p style="font-size:11px;color:#998984;text-align:center">
-  Preview akan berubah saat kamu memilih desain.
- </p>
-</div>
-
-</section>
-
-<!-- 04 DOWNLOAD -->
-<section id="page3" class="hidden">
-
-<div class="panel">
- <h2>04 — Your Final Photo</h2>
-
- <div style="background:#f4efeb;padding:15px;border-radius:12px">
-  <canvas id="resultCanvas" width="900" height="1600"></canvas>
- </div>
-
- <p id="downloadStatus" style="font-size:12px;color:#998984;text-align:center">
-  Hasil foto akan muncul di sini.
- </p>
-
- <button class="primary full" id="generate">
-  ✧ GENERATE PHOTO STRIP
- </button>
-
- <br><br>
-
- <button class="secondary full" id="download" disabled>
-  ↓ DOWNLOAD PNG
- </button>
-</div>
-
-</section>
-
-<div class="controls">
- <button class="secondary" id="previous">← Previous</button>
- <button class="primary" id="next">Next Step →</button>
-</div>
-
-</div>
-
-<footer>
- MADE WITH LOVE · PHOTOBOOTH STUDIO ♡
-</footer>
 
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let stream=null;
-let photos=[];
-let selectedFilter=0;
-let selectedDesign=0;
-let category=0;
-let currentPage=0;
-let busy=false;
+let stream = null;
+let facingMode = 'user';
+let mirror = true;
+let photos = [];
+let selectedFilter = 0;
+let selectedDesign = 0;
+let designCategory = 'gradient';
+let collageLayout = 'vertical';
+let cameraBusy = false;
 
-// FILTER CAMERA
-const filters=[
- ['Original','none'],
- ['Dark','brightness(.68) contrast(1.2)'],
- ['Sunset','sepia(.35) saturate(1.4)'],
- ['Vintage','sepia(.55) contrast(.9)'],
- ['Warm','sepia(.2) saturate(1.4)'],
- ['Cool','hue-rotate(15deg) saturate(.8)'],
- ['Film','contrast(1.2) saturate(.75)'],
- ['Dreamy','brightness(1.12) saturate(.8)'],
- ['Noir','grayscale(1) contrast(1.3)'],
- ['Golden Hour','sepia(.25) brightness(1.1)'],
- ['Fade','contrast(.8) brightness(1.1)'],
- ['Retro','sepia(.35) hue-rotate(-12deg)'],
- ['Soft Pink','sepia(.15) hue-rotate(305deg)'],
- ['Moody','brightness(.78) saturate(.7)'],
- ['Bright','brightness(1.2) contrast(1.05)']
+const filters = [
+  ['Original', 'none'],
+  ['Soft', 'brightness(1.08) saturate(.85)'],
+  ['Vintage', 'sepia(.35) contrast(.9)'],
+  ['Dark', 'brightness(.65) contrast(1.15)'],
+  ['Sunset', 'sepia(.25) saturate(1.5) brightness(1.05)'],
+  ['Warm', 'sepia(.18) saturate(1.2)'],
+  ['Cool', 'hue-rotate(12deg) saturate(.9)'],
+  ['Pink', 'sepia(.15) hue-rotate(300deg) saturate(1.2)'],
+  ['Dreamy', 'brightness(1.12) contrast(.85) saturate(.8)'],
+  ['Film', 'contrast(1.2) saturate(.8) sepia(.1)'],
+  ['B&W', 'grayscale(1)'],
+  ['Fade', 'contrast(.8) brightness(1.1) saturate(.7)'],
+  ['Golden', 'sepia(.3) saturate(1.4)'],
+  ['Moody', 'brightness(.8) contrast(1.2) saturate(.8)'],
+  ['Clear', 'contrast(1.12) saturate(1.12)']
 ];
 
-// 50 GRADIENT DESIGNS
-const colors=[
- ['Rose','#f7c1cc','#9c526d'],
- ['Peach','#ffd2b2','#d87961'],
- ['Lavender','#e4caff','#896bb8'],
- ['Sky','#c7e8ff','#568dbb'],
- ['Mint','#c3eadc','#559c83'],
- ['Butter','#fff1bd','#d7ac4f'],
- ['Lilac','#e9d7ed','#ae8bb9'],
- ['Coral','#ffb5a5','#cb625c'],
- ['Ocean','#a6d5d9','#366b85'],
- ['Blush','#f7d4dc','#c67d94'],
- ['Berry','#d69bc1','#704b80'],
- ['Vanilla','#fff3d7','#d5b991'],
- ['Sage','#d6e2c5','#81956e'],
- ['Bluebell','#cbd1ff','#747dc4'],
- ['Cocoa','#e0c0a2','#8b5e46'],
- ['Lemon','#fff5a5','#d3c44f'],
- ['Peony','#ffd1e0','#dd7da2'],
- ['Aqua','#b6eee8','#53a9a6'],
- ['Sunrise','#ffd2a6','#b75d72'],
- ['Plum','#d8b9e9','#76518b'],
- ['Ivory','#fff8e9','#d8cdbb'],
- ['Rose Gold','#f6c5a9','#ae7969'],
- ['Periwinkle','#d4d8ff','#828ac5'],
- ['Forest','#bdd4bd','#416b54'],
- ['Cherry','#ffb9bd','#aa435d'],
- ['Dusk','#a8a0bf','#514d72'],
- ['Cotton','#fff0f2','#c4d6e8'],
- ['Mauve','#dfbdcb','#946a83'],
- ['Tangerine','#ffdda7','#e47b46'],
- ['Ice','#e2f6ff','#93c8df'],
- ['Mocha','#d6b99e','#74503d'],
- ['Candy','#ffbfdc','#b7b6ec'],
- ['Olive','#e0dcad','#8b8751'],
- ['Grape','#d5c0fa','#7554a0'],
- ['Flamingo','#ffb7bd','#e57c8b'],
- ['Denim','#b9d5ee','#4f729e'],
- ['Apricot','#ffdab9','#d98e69'],
- ['Pistachio','#e2edb8','#8da56d'],
- ['Midnight','#7d88aa','#272f50'],
- ['Champagne','#fff0d2','#bd986b'],
- ['Orchid','#f1c8ec','#a16ab1'],
- ['Cloud','#f2f5ff','#a7b8d0'],
- ['Caramel','#eac69b','#a16a43'],
- ['Seafoam','#c6eee2','#7baea2'],
- ['Ruby','#e9a8ad','#963f52'],
- ['Twilight','#a9a5d9','#615b8e'],
- ['Milk Tea','#f0dfc9','#ae8c70'],
- ['Neon','#b9f0dc','#c4a8f1'],
- ['Powder','#e8e1fa','#b3cde5'],
- ['Sunshine','#fff0a7','#e6a449']
+const gradientPalettes = [
+  ['Pink Dream','#ffd6e3','#f3a9c2'],
+  ['Peach Love','#ffe0cc','#f6b79d'],
+  ['Lavender Sky','#e8dcff','#bca7e8'],
+  ['Blue Ocean','#c8e9ff','#83b8df'],
+  ['Mint Fresh','#d6f5e9','#91d7bc'],
+  ['Creamy','#fff0d7','#efd0a6'],
+  ['Rose Gold','#f8d4d9','#d99ba8'],
+  ['Cotton Candy','#f9d9f0','#b9d5fa'],
+  ['Lemon Milk','#fff7c7','#f5dd88'],
+  ['Sakura','#ffe3eb','#f5b5ca']
 ];
 
-// 50 MOTIFS
-const motifs=[
- ['Flower','🌸'],['Daisy','🌼'],['Tulip','🌷'],
- ['Butterfly','🦋'],['Cherry','🍒'],['Hearts','♡'],
- ['Stars','✦'],['Moon','☾'],['Cloud','☁'],
- ['Bow','🎀'],['Rainbow','🌈'],['Garden','🌺'],
- ['Leaves','🍃'],['Sunflower','🌻'],['Lavender','🪻'],
- ['Rose','🌹'],['Peach','🍑'],['Strawberry','🍓'],
- ['Pearl','✧'],['Sparkle','✨'],['Mushroom','🍄'],
- ['Teddy','🧸'],['Bunny','🐰'],['Kitten','🐱'],
- ['Ribbon','🎗'],['Polka','●'],['Checker','▦'],
- ['Grid','▤'],['Waves','〰'],['Starscape','⋆'],
- ['Lace','❀'],['Pastel','◌'],['Cloudy','☁'],
- ['Celestial','☼'],['Ocean','🐚'],['Clover','☘'],
- ['Doodle','♡'],['Minimal','○'],['Gardenia','✿'],
- ['Cosmos','✺'],['Buttercups','❋'],['Confetti','✧'],
- ['Retro','✴'],['Stripes','≋'],['Geometric','◇'],
- ['Snow','❄'],['Twinkle','⋆'],['Fruit','🍋'],
- ['Fairy','🧚'],['Vintage','❦']
-];
-
-const motifColors=[
- '#fce5ed','#f9ebd9','#e8e1fa',
- '#e1f1ed','#e1eafb','#f6e7df',
- '#f2e5f1'
-];
-
-// NAVIGATION
-function go(page){
- currentPage=Math.max(0,Math.min(3,page));
-
- for(let i=0;i<4;i++){
-  $('page'+i).classList.toggle('hidden',i!==currentPage);
-  document.querySelectorAll('.step')[i]
-   .classList.toggle('active',i===currentPage);
- }
-
- $('previous').disabled=currentPage===0;
- $('next').textContent=currentPage===3?
- 'Back to Foto →':'Next Step →';
-
- updatePreviews();
+const colors = [];
+for (let i = 0; i < 50; i++) {
+  const palette = gradientPalettes[i % gradientPalettes.length];
+  const rotation = Math.floor(i / gradientPalettes.length);
+  colors.push([
+    palette[0] + (rotation ? ' ' + (rotation + 1) : ''),
+    palette[1],
+    palette[2]
+  ]);
 }
 
-document.querySelectorAll('.step').forEach(btn=>{
- btn.onclick=()=>go(Number(btn.dataset.step));
-});
+const motifList = [
+  ['Flowers','✿','#f9dce7'],
+  ['Hearts','♥','#f7dce5'],
+  ['Stars','✦','#e8e0ff'],
+  ['Butterflies','🦋','#e0efff'],
+  ['Daisies','❀','#fff0d7'],
+  ['Bows','🎀','#f8d8e7'],
+  ['Clouds','☁','#e0eff8'],
+  ['Cherry','🍒','#ffe3e7'],
+  ['Sparkles','✧','#eee3ff'],
+  ['Teddy','♡','#f4e2d5']
+];
 
-$('previous').onclick=()=>go(currentPage-1);
-$('next').onclick=()=>go(currentPage===3?0:currentPage+1);
+const motifs = [];
+for (let i = 0; i < 50; i++) {
+  const m = motifList[i % motifList.length];
+  motifs.push([
+    m[0] + (i >= 10 ? ' ' + (Math.floor(i / 10) + 1) : ''),
+    m[1],
+    m[2]
+  ]);
+}
 
-// CAMERA
-async function startCamera(){
- try{
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{
-    facingMode:'user',
-    width:{ideal:1920},
-    height:{ideal:1080}
-   },
-   audio:false
+const motifColors = [
+  '#f9e4eb','#f3e6ff','#e5f2ff','#fff0dd',
+  '#e2f4ea','#f8e5df','#fce5f0'
+];
+
+function showPage(number) {
+  document.querySelectorAll('.page').forEach((page, i) => {
+    page.classList.toggle('active', i === number);
   });
 
-  $('video').srcObject=stream;
-  $('shoot').disabled=false;
-  $('status').textContent='Kamera aktif. Siap berfoto ♡';
+  document.querySelectorAll('.step').forEach((step, i) => {
+    step.classList.toggle('active', i === number);
+  });
 
- }catch(error){
-  $('status').textContent=
-  'Kamera gagal dibuka. Izinkan akses kamera melalui HTTPS.';
- }
+  if (number === 2) updatePreviews();
 }
 
-$('start').onclick=startCamera;
+document.querySelectorAll('[data-back]').forEach(button => {
+  button.addEventListener('click', () => {
+    showPage(Number(button.dataset.back));
+  });
+});
 
-$('stop').onclick=()=>{
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- $('video').srcObject=null;
- $('shoot').disabled=true;
- $('status').textContent='Kamera dimatikan.';
-};
+async function startCamera() {
+  try {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
 
-$('mirror').onchange=()=>{
- $('video').style.transform=
- $('mirror').value==='mirror'?'scaleX(-1)':'none';
-};
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: facingMode,
+        width: { ideal: 1920 },
+        height: { ideal: 1080 }
+      }
+    });
 
-// CAPTURE PHOTO
-function capturePhoto(){
- const video=$('video');
+    $('video').srcObject = stream;
+    $('cameraMessage').style.display = 'none';
+    $('cameraWrap').classList.toggle('mirror', mirror);
+    $('startCamera').textContent = 'Kamera Aktif ✓';
 
- const canvas=document.createElement('canvas');
- canvas.width=1920;
- canvas.height=1080;
-
- const ctx=canvas.getContext('2d');
-
- if($('mirror').value==='mirror'){
-  ctx.translate(1920,0);
-  ctx.scale(-1,1);
- }
-
- const scale=Math.max(
-  1920/video.videoWidth,
-  1080/video.videoHeight
- );
-
- const w=video.videoWidth*scale;
- const h=video.videoHeight*scale;
-
- ctx.filter='none';
-
- ctx.drawImage(
-  video,
-  (1920-w)/2,
-  (1080-h)/2,
-  w,h
- );
-
- photos.push(canvas.toDataURL('image/jpeg',.95));
-
- renderThumbs();
- updatePreviews();
+  } catch (error) {
+    $('cameraMessage').style.display = 'flex';
+    $('cameraMessage').textContent =
+      'Kamera tidak dapat diakses. Pastikan izin kamera sudah diberikan dan halaman dibuka melalui HTTPS atau localhost.';
+    alert('Tidak bisa membuka kamera: ' + error.message);
+  }
 }
 
-function renderThumbs(){
- $('thumbs').innerHTML='';
+$('startCamera').addEventListener('click', startCamera);
 
- photos.forEach(photo=>{
-  const img=document.createElement('img');
-  img.src=photo;
-  $('thumbs').appendChild(img);
- });
+$('mirrorBtn').addEventListener('click', () => {
+  mirror = !mirror;
+  $('cameraWrap').classList.toggle('mirror', mirror);
+  $('mirrorBtn').textContent = 'Mirror: ' + (mirror ? 'ON' : 'OFF');
+});
 
- $('status').textContent=
- photos.length+' foto berhasil diambil ♡';
-}
+$('switchCamera').addEventListener('click', async () => {
+  facingMode = facingMode === 'user' ? 'environment' : 'user';
+  await startCamera();
+});
 
-$('shoot').onclick=async()=>{
- if(!stream||busy)return;
+function updateThumbnails() {
+  $('photoCountText').textContent =
+    `Foto terkumpul: ${photos.length} / 4`;
 
- busy=true;
- $('shoot').disabled=true;
+  $('thumbnails').innerHTML = '';
 
- const target=Number($('photoCount').value);
+  for (let i = 0; i < 4; i++) {
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
 
- while(photos.length<target){
+    if (photos[i]) {
+      const img = document.createElement('img');
+      img.src = photos[i];
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = 'Foto ' + (i + 1);
+    }
 
-  for(let n=3;n>0;n--){
-   $('countdown').style.display='flex';
-   $('countdown').textContent=n;
-
-   await new Promise(r=>setTimeout(r,1000));
+    $('thumbnails').appendChild(thumb);
   }
 
-  capturePhoto();
-
-  $('countdown').textContent='✦';
-  await new Promise(r=>setTimeout(r,500));
- }
-
- $('countdown').style.display='none';
- $('shoot').disabled=false;
- busy=false;
-
- go(1);
-};
-
-$('clear').onclick=()=>{
- photos=[];
- renderThumbs();
- updatePreviews();
- $('status').textContent='Foto berhasil dihapus.';
-};
-
-// FILTERS
-function renderFilters(){
- $('filters').innerHTML='';
-
- filters.forEach((filter,i)=>{
-  const btn=document.createElement('button');
-
-  btn.className='choice'+
-  (selectedFilter===i?' active':'');
-
-  btn.innerHTML=`
-   <div class="swatch"
-    style="background:linear-gradient(135deg,#d5aaa5,#45445b);
-    filter:${filter[1]}">
-   </div>
-   <small>${filter[0]}</small>
-  `;
-
-  btn.onclick=()=>{
-   selectedFilter=i;
-   renderFilters();
-   updatePreviews();
-  };
-
-  $('filters').appendChild(btn);
- });
+  $('toFilter').disabled = photos.length !== 4;
 }
 
-// DESIGNS
-function renderDesigns(){
- $('designs').innerHTML='';
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
- const list=category===0?colors:motifs;
-
- $('categoryTitle').textContent=
- category===0?'50 Color & Gradient Designs':
- '50 Cute & Decorative Motifs';
-
- list.forEach((item,i)=>{
-  const btn=document.createElement('button');
-
-  btn.className='choice'+
-  (selectedDesign===i?' active':'');
-
-  if(category===0){
-   btn.innerHTML=`
-    <div class="swatch"
-    style="background:linear-gradient(135deg,${item[1]},${item[2]})">
-    </div>
-    <small>${String(i+1).padStart(2,'0')} · ${item[0]}</small>
-   `;
-  }else{
-   btn.innerHTML=`
-    <div class="swatch"
-    style="background:${motifColors[i%7]}">
-    ${item[1]}
-    </div>
-    <small>${String(i+1).padStart(2,'0')} · ${item[0]}</small>
-   `;
+async function takePhoto() {
+  if (!stream || cameraBusy) {
+    if (!stream) alert('Mulai kamera terlebih dahulu!');
+    return;
   }
 
-  btn.onclick=()=>{
-   selectedDesign=i;
-   renderDesigns();
-   updatePreviews();
-  };
-
-  $('designs').appendChild(btn);
- });
-}
-
-$('gradientTab').onclick=()=>{
- category=0;
- selectedDesign=0;
- $('gradientTab').classList.add('active');
- $('motifTab').classList.remove('active');
- renderDesigns();
- updatePreviews();
-};
-
-$('motifTab').onclick=()=>{
- category=1;
- selectedDesign=0;
- $('motifTab').classList.add('active');
- $('gradientTab').classList.remove('active');
- renderDesigns();
- updatePreviews();
-};
-
-// PHOTO LOADER
-function loadImage(src){
- return new Promise((resolve,reject)=>{
-  const img=new Image();
-  img.onload=()=>resolve(img);
-  img.onerror=reject;
-  img.src=src;
- });
-}
-
-// LIVE PREVIEWS
-async function updatePreviews(){
-
- $('filterPreview').innerHTML='';
- $('collagePreview').innerHTML='';
-
- if(!photos.length){
-  $('filterPreview').textContent='Ambil foto terlebih dahulu ♡';
-  $('collagePreview').textContent='Belum ada foto ♡';
-  return;
- }
-
- // Filter preview
- for(const photo of photos){
-  const img=document.createElement('img');
-  img.src=photo;
-  img.style.filter=filters[selectedFilter][1];
-  $('filterPreview').appendChild(img);
- }
-
- // Collage preview
- const n=Math.min(
-  photos.length,
-  Number($('photoCount').value)
- );
-
- const collage=document.createElement('div');
- collage.className='collage-preview';
-
- if(category===0){
-  const item=colors[selectedDesign];
-  collage.style.background=
-   `linear-gradient(135deg,${item[1]},${item[2]})`;
- }else{
-  collage.style.background=motifColors[selectedDesign%7];
- }
-
- const heading=document.createElement('div');
- heading.className='collage-title';
- heading.textContent='little moments ♡';
- collage.appendChild(heading);
-
- if(category===1){
-  const deco=document.createElement('div');
-  deco.style.textAlign='center';
-  deco.style.fontSize='20px';
-  deco.textContent=motifs[selectedDesign][1]+'  '+motifs[selectedDesign][1];
-  collage.appendChild(deco);
- }
-
- for(let i=0;i<n;i++){
-  const img=document.createElement('img');
-  img.src=photos[i];
-  img.style.filter=filters[selectedFilter][1];
-  collage.appendChild(img);
- }
-
- const footer=document.createElement('div');
- footer.className='collage-title';
- footer.textContent='PHOTOBOOTH · MEMORIES';
- collage.appendChild(footer);
-
- $('collagePreview').appendChild(collage);
-}
-
-// GENERATE FINAL
-async function generate(){
-
- const n=Number($('photoCount').value);
-
- if(photos.length<n){
-  $('downloadStatus').textContent=
-  'Silakan ambil '+n+' foto terlebih dahulu.';
-  return;
- }
-
- const canvas=$('resultCanvas');
- const ctx=canvas.getContext('2d');
-
- canvas.width=900;
- canvas.height=1600;
-
- if(category===0){
-  const item=colors[selectedDesign];
-
-  const gradient=ctx.createLinearGradient(0,0,900,1600);
-  gradient.addColorStop(0,item[1]);
-  gradient.addColorStop(1,item[2]);
-
-  ctx.fillStyle=gradient;
- }else{
-  ctx.fillStyle=motifColors[selectedDesign%7];
- }
-
- ctx.fillRect(0,0,900,1600);
-
- // Decorative motif
- if(category===1){
-  ctx.font='45px serif';
-  ctx.fillStyle='#ffffff99';
-
-  for(let y=100;y<1550;y+=160){
-   for(let x=50;x<900;x+=180){
-    ctx.fillText(motifs[selectedDesign][1],x,y);
-   }
+  if (photos.length >= 4) {
+    alert('Kamu sudah mengambil 4 foto. Tekan Ulangi Semua untuk memulai lagi.');
+    return;
   }
- }
 
- ctx.fillStyle='#ffffff';
- ctx.textAlign='center';
- ctx.font='italic 40px Georgia';
- ctx.fillText('little moments ♡',450,95);
+  if (!$('video').videoWidth) {
+    alert('Kamera belum siap. Coba lagi sebentar.');
+    return;
+  }
 
- const top=140;
- const bottom=115;
- const gap=22;
- const photoH=(1600-top-bottom-(n-1)*gap)/n;
+  cameraBusy = true;
+  $('takePhoto').disabled = true;
 
- for(let i=0;i<n;i++){
+  const seconds = Number($('countdownSelect').value);
 
-  const img=await loadImage(photos[i]);
-  const y=top+i*(photoH+gap);
+  if (seconds > 0) {
+    $('countdown').style.display = 'flex';
 
-  // White photo border
-  ctx.fillStyle='#ffffff';
-  ctx.fillRect(88,y-8,724,photoH+16);
+    for (let i = seconds; i > 0; i--) {
+      $('countdown').textContent = i;
+      await wait(1000);
+    }
+  }
 
-  ctx.save();
+  $('countdown').style.display = 'none';
 
-  ctx.beginPath();
-  ctx.rect(100,y,700,photoH);
-  ctx.clip();
+  const video = $('video');
+  const canvas = document.createElement('canvas');
 
-  const scale=Math.max(
-   700/img.width,
-   photoH/img.height
-  );
+  canvas.width = 1920;
+  canvas.height = 1080;
 
-  const w=img.width*scale;
-  const h=img.height*scale;
+  const ctx = canvas.getContext('2d');
 
-  ctx.filter=filters[selectedFilter][1];
+  if (mirror) {
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+  }
+
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+
+  const targetRatio = 16 / 9;
+  const videoRatio = vw / vh;
+
+  let sx = 0, sy = 0, sw = vw, sh = vh;
+
+  if (videoRatio > targetRatio) {
+    sw = vh * targetRatio;
+    sx = (vw - sw) / 2;
+  } else {
+    sh = vw / targetRatio;
+    sy = (vh - sh) / 2;
+  }
 
   ctx.drawImage(
-   img,
-   100+(700-w)/2,
-   y+(photoH-h)/2,
-   w,h
+    video,
+    sx, sy, sw, sh,
+    0, 0, canvas.width, canvas.height
+  );
+
+  photos.push(canvas.toDataURL('image/jpeg', .95));
+  updateThumbnails();
+
+  cameraBusy = false;
+  $('takePhoto').disabled = false;
+
+  if (photos.length === 4) {
+    $('takePhoto').textContent = '4 Foto Selesai ✓';
+  } else {
+    $('takePhoto').textContent = `Ambil Foto ${photos.length + 1} ♡`;
+  }
+}
+
+$('takePhoto').addEventListener('click', takePhoto);
+
+$('retakeAll').addEventListener('click', () => {
+  photos = [];
+  $('takePhoto').textContent = 'Ambil Foto ♡';
+  updateThumbnails();
+});
+
+$('toFilter').addEventListener('click', () => {
+  if (photos.length !== 4) return;
+  renderFilters();
+  showPage(1);
+});
+
+$('toCollage').addEventListener('click', () => {
+  showPage(2);
+});
+
+$('toDownload').addEventListener('click', async () => {
+  $('downloadStatus').textContent = 'Sedang membuat kolase...';
+  showPage(3);
+
+  try {
+    await generateCollage();
+    $('downloadStatus').textContent = 'Kolase berhasil dibuat! ♡';
+  } catch (error) {
+    $('downloadStatus').textContent = 'Gagal membuat kolase: ' + error.message;
+  }
+});
+
+function renderFilters() {
+  const grid = $('filterGrid');
+  grid.innerHTML = '';
+
+  filters.forEach((filter, index) => {
+    const card = document.createElement('button');
+    card.className = 'filter-card' +
+      (selectedFilter === index ? ' selected' : '');
+
+    const img = document.createElement('img');
+    img.src = photos[0];
+    img.style.filter = filter[1];
+
+    const name = document.createElement('span');
+    name.textContent = filter[0];
+
+    card.append(img, name);
+
+    card.addEventListener('click', () => {
+      selectedFilter = index;
+      renderFilters();
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+$('gradientTab').addEventListener('click', () => {
+  designCategory = 'gradient';
+  selectedDesign = 0;
+  renderDesigns();
+});
+
+$('motifTab').addEventListener('click', () => {
+  designCategory = 'motif';
+  selectedDesign = 0;
+  renderDesigns();
+});
+
+function renderDesigns() {
+  $('gradientTab').classList.toggle(
+    'active', designCategory === 'gradient'
+  );
+
+  $('motifTab').classList.toggle(
+    'active', designCategory === 'motif'
+  );
+
+  const grid = $('designGrid');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < 50; i++) {
+    const card = document.createElement('button');
+    card.className = 'design-card' +
+      (selectedDesign === i ? ' selected' : '');
+
+    const swatch = document.createElement('div');
+    swatch.className = 'design-swatch';
+
+    const name = document.createElement('div');
+
+    if (designCategory === 'gradient') {
+      const c = colors[i];
+      swatch.style.background =
+        `linear-gradient(135deg,${c[1]},${c[2]})`;
+      name.textContent = c[0];
+    } else {
+      const m = motifs[i];
+      swatch.style.background = m[2];
+      swatch.textContent = m[1];
+      name.textContent = m[0];
+    }
+
+    card.append(swatch, name);
+
+    card.addEventListener('click', () => {
+      selectedDesign = i;
+      renderDesigns();
+      updatePreviews();
+    });
+
+    grid.appendChild(card);
+  }
+
+  updatePreviews();
+}
+
+$('verticalLayout').addEventListener('click', () => {
+  collageLayout = 'vertical';
+  $('verticalLayout').classList.add('active');
+  $('gridLayout').classList.remove('active');
+  updatePreviews();
+});
+
+$('gridLayout').addEventListener('click', () => {
+  collageLayout = 'grid';
+  $('gridLayout').classList.add('active');
+  $('verticalLayout').classList.remove('active');
+  updatePreviews();
+});
+
+function makeMotifBackground(element, color, symbol) {
+  element.style.backgroundColor = color;
+
+  const pattern = document.createElement('div');
+  pattern.style.position = 'absolute';
+  pattern.style.inset = '0';
+  pattern.style.display = 'grid';
+  pattern.style.gridTemplateColumns = 'repeat(6, 1fr)';
+  pattern.style.gridAutoRows = '42px';
+  pattern.style.alignItems = 'center';
+  pattern.style.justifyItems = 'center';
+  pattern.style.opacity = '.35';
+  pattern.style.pointerEvents = 'none';
+
+  for (let i = 0; i < 48; i++) {
+    const span = document.createElement('span');
+    span.textContent = symbol;
+    span.style.fontSize = '19px';
+    pattern.appendChild(span);
+  }
+
+  element.appendChild(pattern);
+}
+
+function updatePreviews() {
+  if (photos.length !== 4) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'preview-collage ' + collageLayout;
+
+  if (designCategory === 'gradient') {
+    const c = colors[selectedDesign];
+    wrapper.style.background =
+      `linear-gradient(135deg,${c[1]},${c[2]})`;
+  } else {
+    const m = motifs[selectedDesign];
+    makeMotifBackground(wrapper, m[2], m[1]);
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const img = document.createElement('img');
+    img.className = 'preview-photo';
+    img.src = photos[i];
+    img.style.filter = filters[selectedFilter][1];
+    img.style.position = 'relative';
+    img.style.zIndex = '1';
+    wrapper.appendChild(img);
+  }
+
+  const footer = document.createElement('div');
+  footer.className = 'preview-footer';
+  footer.style.gridColumn = '1 / -1';
+  footer.textContent = '♡ LOVELY MOMENTS ♡';
+
+  wrapper.appendChild(footer);
+
+  $('collagePreview').innerHTML = '';
+  $('collagePreview').appendChild(wrapper);
+  renderDesignsIfNeeded();
+}
+
+let renderingDesigns = false;
+
+function renderDesignsIfNeeded() {
+  // Preview diperbarui tanpa mengubah pilihan desain.
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function drawCover(ctx, img, x, y, w, h) {
+  const scale = Math.max(w / img.width, h / img.height);
+  const sw = img.width * scale;
+  const sh = img.height * scale;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+
+  ctx.drawImage(
+    img,
+    x + (w - sw) / 2,
+    y + (h - sh) / 2,
+    sw,
+    sh
   );
 
   ctx.restore();
- }
-
- ctx.fillStyle='#ffffff';
- ctx.font='20px Georgia';
- ctx.textAlign='center';
- ctx.fillText('PHOTOBOOTH · MEMORIES',450,1550);
-
- $('downloadStatus').textContent=
- 'Your photo strip is ready! ♡';
-
- $('download').disabled=false;
 }
 
-$('generate').onclick=generate;
+function drawMotifPattern(ctx, width, height, color, symbol) {
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, width, height);
 
-// DOWNLOAD
-$('download').onclick=()=>{
- const canvas=$('resultCanvas');
+  ctx.save();
+  ctx.globalAlpha = .30;
+  ctx.fillStyle = '#815d70';
+  ctx.font = '30px serif';
+  ctx.textAlign = 'center';
 
- const link=document.createElement('a');
- link.download='my-photobooth-strip.png';
- link.href=canvas.toDataURL('image/png');
+  for (let y = 30; y < height; y += 85) {
+    for (let x = 30; x < width; x += 90) {
+      ctx.fillText(symbol, x, y);
+    }
+  }
 
- link.click();
-};
+  ctx.restore();
+}
 
-// INITIALIZE
-renderFilters();
+async function generateCollage() {
+  const canvas = $('resultCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const isGrid = collageLayout === 'grid';
+
+  canvas.width = 900;
+  canvas.height = isGrid ? 1100 : 1900;
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  if (designCategory === 'gradient') {
+    const c = colors[selectedDesign];
+
+    const gradient = ctx.createLinearGradient(0, 0, W, H);
+    gradient.addColorStop(0, c[1]);
+    gradient.addColorStop(1, c[2]);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    const m = motifs[selectedDesign];
+
+    drawMotifPattern(ctx, W, H, m[2], m[1]);
+  }
+
+  const images = await Promise.all(photos.map(loadImage));
+
+  const positions = isGrid
+    ? [
+        {x: 65, y: 100, w: 350, h: 393},
+        {x: 485, y: 100, w: 350, h: 393},
+        {x: 65, y: 545, w: 350, h: 393},
+        {x: 485, y: 545, w: 350, h: 393}
+      ]
+    : [
+        {x: 90, y: 120, w: 720, h: 390},
+        {x: 90, y: 555, w: 720, h: 390},
+        {x: 90, y: 990, w: 720, h: 390},
+        {x: 90, y: 1425, w: 720, h: 390}
+      ];
+
+  for (let i = 0; i < 4; i++) {
+    const p = positions[i];
+
+    // Decorative outer frame
+    ctx.save();
+    ctx.shadowColor = '#694d5c40';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#fffafc';
+    ctx.fillRect(p.x - 10, p.y - 10, p.w + 20, p.h + 20);
+    ctx.restore();
+
+    // Apply selected filter
+    ctx.save();
+    ctx.filter = filters[selectedFilter][1];
+    drawCover(ctx, images[i], p.x, p.y, p.w, p.h);
+    ctx.restore();
+
+    // Motif decorations around each photo
+    if (designCategory === 'motif') {
+      ctx.save();
+      ctx.fillStyle = '#805e70';
+      ctx.globalAlpha = .85;
+      ctx.font = '28px serif';
+      ctx.textAlign = 'center';
+
+      const symbol = motifs[selectedDesign][1];
+
+      ctx.fillText(symbol, p.x - 19, p.y + p.h / 2);
+      ctx.fillText(symbol, p.x + p.w + 19, p.y + p.h / 2);
+
+      ctx.restore();
+    }
+  }
+
+  ctx.save();
+  ctx.fillStyle = '#805e70';
+  ctx.font = '36px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    '♡ LOVELY MOMENTS ♡',
+    W / 2,
+    isGrid ? 1030 : 1860
+  );
+  ctx.restore();
+}
+
+$('downloadBtn').addEventListener('click', () => {
+  const canvas = $('resultCanvas');
+
+  if (!canvas.width) {
+    alert('Buat kolase terlebih dahulu!');
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.download = 'lovely-photobooth.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+$('restartBtn').addEventListener('click', () => {
+  photos = [];
+  selectedFilter = 0;
+  selectedDesign = 0;
+  designCategory = 'gradient';
+  collageLayout = 'vertical';
+
+  $('takePhoto').textContent = 'Ambil Foto ♡';
+  updateThumbnails();
+
+  $('verticalLayout').classList.add('active');
+  $('gridLayout').classList.remove('active');
+
+  renderDesigns();
+  showPage(0);
+});
+
 renderDesigns();
-go(0);
-
+updateThumbnails();
 </script>
+
 </body>
 </html>
