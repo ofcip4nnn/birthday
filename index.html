@@ -3,225 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff1f3">
-<title>Birthday Gift ♡</title>
+<meta name="theme-color" content="#f7edf0">
+<title>ÉTOILE — Photobooth</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--pink:#e98291;--deep:#d96f82;--pale:#fff1f3;--ink:#30292b;--muted:#887b7e;--line:#f5d9de}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff}
-button,input{font:inherit}button{cursor:pointer}.serif{font-family:'Playfair Display',serif}
-nav{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fffaf9;position:sticky;top:0;z-index:10;border-bottom:1px solid #fae9eb}
-.brand{font:24px 'Playfair Display',serif;white-space:nowrap}.brand span{color:var(--pink);font-size:27px}
-.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:13px;color:#51484a;text-decoration:none}.navlinks a:hover{color:var(--pink)}
-.btn{border:0;border-radius:10px;padding:13px 22px;background:var(--pink);color:white;font-weight:700;box-shadow:0 8px 20px #e9829128;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.outline{background:#fff;color:var(--pink);border:1px solid var(--pink);box-shadow:none}
-.hero{min-height:440px;padding:60px 7%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;background:radial-gradient(circle at 80% 35%,#ffe0e3 0,transparent 35%),linear-gradient(120deg,#fff7f6,#ffedef);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #f5cdd3;border-radius:50%;right:4%;top:20px;opacity:.45}
-.eyebrow{letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-size:11px;font-weight:700}
-h1{font:clamp(42px,5vw,66px)/1.12 'Playfair Display',serif;margin:18px 0;color:#30292b}h1 em{font-style:normal;color:var(--pink)}.hero p{color:#716669;line-height:1.8;max-width:420px;font-size:14px}.hero-art{height:330px;display:grid;place-items:center;position:relative;z-index:1}
-.gift{width:220px;height:180px;background:linear-gradient(145deg,#f9c5c8,#eaa1aa);border-radius:14px;position:relative;transform:rotate(-7deg);box-shadow:0 25px 55px #c87b8540}
-.gift:before{content:"";position:absolute;left:0;right:0;top:35px;height:28px;background:#fff0ed}.gift:after{content:"";position:absolute;top:0;bottom:0;left:96px;width:28px;background:#fff0ed}
-.ribbon{position:absolute;z-index:2;left:74px;top:-42px;width:75px;height:65px;border:13px solid #fff0ed;border-radius:50% 50% 5px 50%;transform:rotate(-22deg)}
-.gift-note{position:absolute;z-index:3;bottom:16px;right:2%;background:#fffaf7;padding:18px 25px;transform:rotate(7deg);box-shadow:0 10px 30px #8f606020;font:19px 'Playfair Display',serif;color:#9c6971}
-.spark{position:absolute;color:#eaa0a9;font-size:27px}.s1{top:30px;left:14%}.s2{right:10%;bottom:35px}.s3{left:3%;bottom:60px}
-.envelope-wrap{padding:74px 20px 80px;text-align:center;background:#fff}
-.envelope{width:190px;height:128px;margin:30px auto 22px;position:relative;background:#f4c5cb;border-radius:7px;box-shadow:0 12px 30px #d58c972b;cursor:pointer;transition:.4s}
-.envelope:before{content:"";position:absolute;inset:0;background:#f9dce0;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.7s;z-index:3;border-radius:7px}
-.envelope:after{content:"";position:absolute;inset:0;background:#edb1bb;clip-path:polygon(0 100%,50% 43%,100% 100%);border-radius:7px}
-.envelope.open:before{transform:rotateX(180deg);z-index:0}
-.letter{position:absolute;left:14px;right:14px;bottom:8px;height:90px;background:white;border-radius:4px;z-index:2;display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:22px;transition:.7s}
-.envelope.open .letter{transform:translateY(-75px)}
-.type-text{min-height:60px;max-width:580px;margin:15px auto;color:#77696c;line-height:1.8;font-size:14px}
-.section{padding:75px 7%;}.section-head{text-align:center;margin-bottom:35px}.section-head h2{font:36px 'Playfair Display',serif;margin:10px 0}.section-head p{color:var(--muted);font-size:14px}
-.booth-section{background:linear-gradient(120deg,#fff0f2,#fff8f7)}.booth-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;max-width:1100px;margin:auto}
-.camera-art{min-height:390px;display:grid;place-items:center;position:relative}
-.mini-camera{width:270px;height:175px;border-radius:18px;background:#fff;border:7px solid #f4e7e7;box-shadow:0 20px 35px #9e66701e;position:relative;display:grid;place-items:center;transform:rotate(-5deg)}
-.lens{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#283d38 0 17%,#182322 19% 38%,#444 41% 48%,#171717 52%);border:8px solid #333;box-shadow:0 0 0 5px #ddd}
-.flash{position:absolute;left:20px;top:20px;width:38px;height:58px;background:#eee;border-radius:6px;border:3px solid #ccc}.shutter{position:absolute;right:24px;top:18px;width:22px;height:22px;border-radius:50%;background:#ec777e}
-.film-deco{position:absolute;width:110px;padding:12px 10px;background:#282326;right:7%;bottom:10px;transform:rotate(5deg);box-shadow:0 15px 30px #0002}
-.film-deco div{height:53px;background:#fff;margin:5px 0;border:3px solid #eee}
-.benefits{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}.benefit{text-align:center;font-size:12px;color:#675b5e}.benefit b{display:grid;place-items:center;width:54px;height:54px;border:1px solid #f2cbd1;border-radius:50%;color:var(--pink);font-size:22px;margin:0 auto 9px;background:#fff}
-.booth-copy h2{font:36px/1.2 'Playfair Display',serif;margin:12px 0}.booth-copy p{color:#786b6e;font-size:14px;line-height:1.8}
-.booth-panel{max-width:950px;margin:42px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 15px 45px #b8788010}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.controls label,.controls button{font-size:13px}
-.upload-label{display:inline-block;padding:11px 16px;border-radius:9px;border:1px solid var(--line);color:#b96070;background:#fff7f8;cursor:pointer}
-input[type=file]{display:none}
-.camera-area{display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:start}
-video{width:100%;max-height:360px;object-fit:cover;background:#241f20;border-radius:12px;display:block}
-.preview-wrap{background:#fff8f8;border-radius:12px;padding:12px;text-align:center}.preview-wrap small{color:var(--muted)}
-.filmstrip{width:100%;max-width:190px;margin:10px auto;background:#252124;padding:12px 10px 15px;position:relative;box-shadow:0 5px 15px #0002}
-.filmstrip:before,.filmstrip:after{content:"";position:absolute;top:10px;bottom:10px;width:8px;background:repeating-linear-gradient(to bottom,#fff 0 12px,transparent 12px 25px);opacity:.95}
-.filmstrip:before{left:1px}.filmstrip:after{right:1px}
-.frame{height:82px;background:#fff;margin:0 8px 9px;overflow:hidden;display:grid;place-items:center;color:#c6b9bb;font:11px 'Playfair Display',serif}
-.frame:last-child{margin-bottom:0}.frame img{width:100%;height:100%;object-fit:cover}
-.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
-footer{padding:35px 7%;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#8c7d80;font-size:12px;background:#fff}
-footer strong{font:21px 'Playfair Display',serif;color:#44383b}
-@media(max-width:760px){nav{height:auto;padding:16px 5%;flex-wrap:wrap;gap:12px}.navlinks{order:3;width:100%;justify-content:space-between;gap:10px}.navlinks a{font-size:11px}.navlinks .hide-mobile{display:none}.hero{grid-template-columns:1fr;padding:55px 7% 35px;text-align:center}.hero p{margin:0 auto 22px}.hero-art{height:230px}.gift{transform:scale(.82) rotate(-7deg)}.section{padding:58px 5%}.booth-grid{grid-template-columns:1fr;gap:20px}.camera-art{min-height:270px}.booth-copy{text-align:center}.benefits{justify-content:center}.camera-area{grid-template-columns:1fr}.preview-wrap{max-width:230px;margin:auto}.section-head h2,.booth-copy h2{font-size:30px}footer{flex-direction:column;text-align:center}}
+:root{--ink:#392d34;--muted:#8c7b83;--pink:#d8aebd;--rose:#b77e93;--paper:#fffaf9;--line:#eadde1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 5%,#fff 0,transparent 30%),linear-gradient(135deg,#f8eff2,#f3e8eb 55%,#faf5f3);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{padding:28px 5vw 18px;display:flex;align-items:center;justify-content:space-between;max-width:1500px;margin:auto}
+.brand{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}.brand small{display:block;font:10px 'DM Sans';letter-spacing:4px;color:var(--muted);margin-top:3px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:9px 15px;color:var(--muted);font-size:11px;letter-spacing:1px;background:#ffffff8a}
+main{max-width:1400px;margin:auto;padding:18px 5vw 55px}.intro{text-align:center;margin:8px 0 30px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--rose);font-weight:700}.intro h1{font:clamp(32px,5vw,48px) 'Playfair Display';font-weight:500;margin:8px 0}.intro p{color:var(--muted);font-size:13px;margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:24px;align-items:start}
+.panel{background:#fffaf9d9;border:1px solid #fff;border-radius:24px;box-shadow:0 18px 55px #68445312;padding:18px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title{font-size:12px;font-weight:700;letter-spacing:1.5px}.live{font-size:10px;color:#9a7182;letter-spacing:1px}.live:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#c88ca2;margin-right:7px;vertical-align:1px}
+.preview{position:relative;width:100%;aspect-ratio:16/9;background:#211d20;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(1)}video.mirrored{transform:scaleX(-1)}
+#frameOverlay{position:absolute;inset:0;pointer-events:none;border:0 solid transparent}
+.preview.empty:after{content:'Kamera akan muncul di sini';position:absolute;color:#ffffff9c;font-size:13px;letter-spacing:1px}
+#countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#17111655;color:white;font:100px 'Playfair Display';text-shadow:0 5px 25px #0008}
+.preview-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 15px;border-radius:12px;font:600 11px 'DM Sans';cursor:pointer;transition:.2s}.btn:hover{border-color:var(--rose);transform:translateY(-1px)}.btn.primary{background:#bd879b;color:white;border-color:#bd879b;padding:12px 22px}.btn.primary:hover{background:#a96f86}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toggle{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}.switch{appearance:none;width:36px;height:20px;background:#d8cbd0;border-radius:20px;position:relative;cursor:pointer;transition:.2s;margin:0}.switch:checked{background:#bd879b}.switch:before{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch:checked:before{transform:translateX(16px)}
+.side{display:flex;flex-direction:column;gap:16px}.side h2{font:21px 'Playfair Display';font-weight:500;margin:0 0 4px}.sub{font-size:11px;color:var(--muted);margin:0 0 15px}.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.frame-choice{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px;cursor:pointer;text-align:left;transition:.2s}.frame-choice.active{border:2px solid var(--rose);padding:6px;box-shadow:0 4px 15px #bd879b22}.sample{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#eee0e5,#fff);position:relative;overflow:hidden}
+.sample:before{content:'';position:absolute;inset:5px;border:2px solid var(--frame,#fff);border-radius:2px}.sample:after{content:'';position:absolute;inset:10px;border:1px solid var(--accent,transparent);opacity:.8}
+.frame-choice span{display:block;font-size:10px;color:#75636c;margin:7px 1px 1px}
+.f1{--frame:#fff;--accent:#d5b1be}.f2{--frame:#c49a72;--accent:#f6e3bd}.f3{--frame:#343038;--accent:#bba2af}.f4{--frame:#f2d8df;--accent:#fff}.f5{--frame:#b5c3b4;--accent:#f8f2e9}.f6{--frame:#d4c6e4;--accent:#fff}.f7{--frame:#f7f0df;--accent:#c7a66b}.f8{--frame:#a7b9cb;--accent:#fff}.f9{--frame:#d99eaa;--accent:#fff}.f10{--frame:#fff;--accent:#9c7181}.f11{--frame:#252329;--accent:#e8c7d1}.f12{--frame:#e7d8c8;--accent:#b98b9b}
+.hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
+.result{display:none;margin-top:18px}.result.show{display:block}.result canvas{width:100%;height:auto;border-radius:12px;display:block;background:#eee}.result-bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.result-bar strong{font-size:11px;letter-spacing:1px}
+footer{text-align:center;color:#a28f97;font-size:10px;letter-spacing:1px;padding:25px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.frames{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){header{padding:20px 5vw}.pill{font-size:9px}.panel{padding:12px;border-radius:18px}.frames{grid-template-columns:repeat(3,1fr)}.preview-actions{align-items:stretch}.preview-actions .controls{width:100%}.preview-actions .btn.primary{flex:1}}
 </style>
 </head>
 <body>
-<nav>
-  <div class="brand">Birthday Gift <span>♡</span></div>
-  <div class="navlinks">
-    <a href="#home">Home</a><a href="#letter">Surprise</a><a href="#photobooth">Photobooth</a><a href="#footer">Contact</a>
-  </div>
-  <a href="#letter"><button class="btn">Surprise Me ♡</button></a>
-</nav>
-
-<header class="hero" id="home">
-  <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span>
-  <div>
-    <div class="eyebrow">A little something for you</div>
-    <h1>Make Their<br><em>Birthday Special</em></h1>
-    <p>Hari spesial untuk seseorang yang istimewa. Buka kejutan kecil ini dan abadikan momen indahmu dengan photobooth.</p>
-    <a href="#letter"><button class="btn">Open Your Surprise ♡</button></a>
-  </div>
-  <div class="hero-art" aria-label="Ilustrasi hadiah ulang tahun">
-    <div class="gift"><div class="ribbon"></div></div>
-    <div class="gift-note">Happy<br>Birthday ♡</div>
-  </div>
-</header>
-
-<section class="envelope-wrap" id="letter">
-  <div class="eyebrow">A special message</div>
-  <h2 class="serif" style="font-size:34px;margin:10px 0">You have a little letter</h2>
-  <p style="color:#8c7d80;font-size:13px">Tekan amplopnya untuk membuka pesan.</p>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
-    <div class="letter">For you ♡</div>
-  </div>
-  <div class="type-text" id="typeText" aria-live="polite"></div>
+<header><div class="brand">ÉTOILE <small>THE LITTLE PHOTO STUDIO</small></div><div class="pill">✦ DIGITAL PHOTOBOOTH</div></header>
+<main>
+<div class="intro"><div class="eyebrow">A MOMENT TO KEEP</div><h1>Make it a memory.</h1><p>Ambil foto, pilih bingkai favorit, dan simpan momen kecilmu.</p></div>
+<div class="workspace">
+<section class="panel">
+ <div class="stage-head"><div class="section-title">CAMERA STUDIO</div><div class="live">LIVE PREVIEW</div></div>
+ <div class="preview empty" id="preview"><video id="video" autoplay playsinline muted></video><div id="frameOverlay"></div><div id="countdown">3</div></div>
+ <div class="preview-actions">
+  <div class="controls"><button class="btn" id="startBtn">Buka kamera</button><button class="btn" id="flipBtn">↻ Ganti kamera</button></div>
+  <label class="toggle"><input class="switch" type="checkbox" id="mirror" checked> Mirror</label>
+  <button class="btn primary" id="captureBtn" disabled>✦ Ambil foto</button>
+ </div>
+ <div class="hint">Gunakan kamera depan atau belakang. Foto akhir selalu dibuat dalam format landscape 16:9.</div>
+ <div class="result" id="result">
+  <div class="result-bar"><strong>YOUR PHOTO</strong><button class="btn" id="downloadBtn">↓ Simpan foto</button></div>
+  <canvas id="output" width="1600" height="900"></canvas>
+ </div>
 </section>
-
-<section class="section booth-section" id="photobooth">
-  <div class="booth-grid">
-    <div class="camera-art">
-      <div class="mini-camera"><div class="flash"></div><div class="lens"></div><div class="shutter"></div></div>
-      <div class="film-deco"><div></div><div></div><div></div></div>
-    </div>
-    <div class="booth-copy">
-      <div class="eyebrow">Photobooth</div>
-      <h2>Abadikan Momen<br>Spesialmu</h2>
-      <p>Pilih foto dari galeri atau gunakan kamera. Susun empat foto dalam bingkai film strip bernuansa soft pink, lalu simpan hasilnya.</p>
-      <a href="#booth"><button class="btn">▣ Buka Photobooth</button></a>
-      <div class="benefits">
-        <div class="benefit"><b>♡</b>Bingkai Elegan</div>
-        <div class="benefit"><b>✧</b>Mudah Digunakan</div>
-        <div class="benefit"><b>↓</b>Simpan PNG</div>
-      </div>
-    </div>
+<aside class="side">
+ <section class="panel"><h2>Pilih bingkai</h2><p class="sub">12 pilihan frame untuk gayamu.</p>
+  <div class="frames" id="frames">
+   <button class="frame-choice active" data-frame="classic"><div class="sample f1"></div><span>01 · Classic</span></button>
+   <button class="frame-choice" data-frame="gold"><div class="sample f2"></div><span>02 · Golden</span></button>
+   <button class="frame-choice" data-frame="noir"><div class="sample f3"></div><span>03 · Noir</span></button>
+   <button class="frame-choice" data-frame="blush"><div class="sample f4"></div><span>04 · Blush</span></button>
+   <button class="frame-choice" data-frame="sage"><div class="sample f5"></div><span>05 · Sage</span></button>
+   <button class="frame-choice" data-frame="lilac"><div class="sample f6"></div><span>06 · Lilac</span></button>
+   <button class="frame-choice" data-frame="vintage"><div class="sample f7"></div><span>07 · Vintage</span></button>
+   <button class="frame-choice" data-frame="sky"><div class="sample f8"></div><span>08 · Sky</span></button>
+   <button class="frame-choice" data-frame="pink"><div class="sample f9"></div><span>09 · Rosé</span></button>
+   <button class="frame-choice" data-frame="minimal"><div class="sample f10"></div><span>10 · Minimal</span></button>
+   <button class="frame-choice" data-frame="midnight"><div class="sample f11"></div><span>11 · Midnight</span></button>
+   <button class="frame-choice" data-frame="warm"><div class="sample f12"></div><span>12 · Warm</span></button>
   </div>
-
-  <div class="booth-panel" id="booth">
-    <div class="section-head" style="margin-bottom:22px">
-      <div class="eyebrow">Your memory corner</div>
-      <h2 style="font-size:28px">My Birthday Photobooth ♡</h2>
-      <p>Isi empat frame untuk membuat photo strip-mu.</p>
-    </div>
-    <div class="controls">
-      <label class="upload-label" for="photoUpload">＋ Pilih foto</label>
-      <input id="photoUpload" type="file" accept="image/*" multiple>
-      <button class="btn" id="startCamera">Nyalakan kamera</button>
-      <button class="btn outline" id="capture" disabled>Ambil foto</button>
-      <button class="btn outline" id="stopCamera" disabled>Matikan kamera</button>
-      <button class="btn outline" id="download">Download photo strip ↓</button>
-    </div>
-    <div class="camera-area">
-      <div>
-        <video id="video" autoplay playsinline muted></video>
-        <div class="status" id="status">Pilih foto dari galeri atau nyalakan kamera untuk mulai.</div>
-      </div>
-      <div class="preview-wrap">
-        <small>PREVIEW PHOTO STRIP</small>
-        <div class="filmstrip" id="filmstrip">
-          <div class="frame">PHOTO 01</div><div class="frame">PHOTO 02</div><div class="frame">PHOTO 03</div><div class="frame">PHOTO 04</div>
-        </div>
-        <small>birthday memories ♡</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="footer">
-  <div><strong>Birthday Gift ♡</strong><p style="margin:7px 0 0">Buat setiap ulang tahun menjadi lebih bermakna.</p></div>
-  <div>Made with love · Have a lovely birthday ♡</div>
-</footer>
-
+ </section>
+ <section class="panel"><h2>Photo settings</h2><p class="sub">Atur sebelum mengambil foto.</p>
+  <label class="toggle" style="justify-content:space-between"><span>Mirror preview & hasil foto</span><input class="switch" type="checkbox" id="mirror2" checked></label>
+  <p class="hint">Countdown otomatis 3 detik. Izinkan akses kamera saat browser memintanya. Untuk hasil terbaik, buka halaman melalui HTTPS atau localhost.</p>
+ </section>
+</aside>
+</div>
+</main>
+<footer>MADE FOR YOUR FAVORITE MOMENTS · ÉTOILE PHOTO STUDIO</footer>
 <script>
-const envelope=document.getElementById('envelope');
-const typeText=document.getElementById('typeText');
-const message="Happy birthday! Semoga hari ini dipenuhi kebahagiaan, tawa, dan hal-hal kecil yang membuatmu tersenyum. Terima kasih sudah menjadi seseorang yang istimewa. Jangan lupa abadikan momen indahmu hari ini. You deserve all the happiness. ♡";
-let opened=false;
-function openLetter(){
-  if(opened)return; opened=true; envelope.classList.add('open');
-  let i=0; const timer=setInterval(()=>{typeText.textContent=message.slice(0,++i);if(i>=message.length)clearInterval(timer)},38);
+const video=document.getElementById('video'), preview=document.getElementById('preview'), countdown=document.getElementById('countdown');
+const startBtn=document.getElementById('startBtn'), captureBtn=document.getElementById('captureBtn'), mirror=document.getElementById('mirror'), mirror2=document.getElementById('mirror2');
+const output=document.getElementById('output'), ctx=output.getContext('2d'), result=document.getElementById('result');
+let stream=null, facing='user', selected='classic', busy=false;
+const themes={
+ classic:{bg:'#fffaf9',edge:'#fff',accent:'#d8b8c4',w:28},gold:{bg:'#f5eadb',edge:'#b48a57',accent:'#e3c99e',w:34},
+ noir:{bg:'#29252b',edge:'#39313a',accent:'#c3a5b4',w:32},blush:{bg:'#f7dfe5',edge:'#fff4f5',accent:'#d9aab9',w:35},
+ sage:{bg:'#e4eade',edge:'#a5b59f',accent:'#f8f4e9',w:34},lilac:{bg:'#eee7f5',edge:'#c7b5d9',accent:'#fff',w:34},
+ vintage:{bg:'#f4ecd8',edge:'#c3a36e',accent:'#d6bd91',w:36},sky:{bg:'#e4eef5',edge:'#a7bdce',accent:'#fff',w:34},
+ pink:{bg:'#f4dce2',edge:'#cf91a3',accent:'#fff2f4',w:36},minimal:{bg:'#fff',edge:'#fff',accent:'#a87c8d',w:25},
+ midnight:{bg:'#26232a',edge:'#39313d',accent:'#e3c5d0',w:34},warm:{bg:'#eee0d2',edge:'#c4a18e',accent:'#fff7ed',w:36}
+};
+function setMirror(){video.classList.toggle('mirrored',mirror.checked);mirror2.checked=mirror.checked}
+mirror.addEventListener('change',setMirror);mirror2.addEventListener('change',()=>{mirror.checked=mirror2.checked;setMirror()});
+document.querySelectorAll('.frame-choice').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.frame-choice.active')?.classList.remove('active');b.classList.add('active');selected=b.dataset.frame}));
+async function startCamera(){
+ try{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
+  video.srcObject=stream;await video.play();preview.classList.remove('empty');captureBtn.disabled=false;startBtn.textContent='Kamera aktif';
+ }catch(e){alert('Kamera tidak dapat dibuka. Pastikan izin kamera diberikan dan halaman dibuka melalui HTTPS atau localhost.');}
 }
-envelope.addEventListener('click',openLetter);
-envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
-
-const video=document.getElementById('video'), upload=document.getElementById('photoUpload');
-const filmstrip=document.getElementById('filmstrip'), statusEl=document.getElementById('status');
-const startBtn=document.getElementById('startCamera'), captureBtn=document.getElementById('capture'), stopBtn=document.getElementById('stopCamera');
-let stream=null, photos=[null,null,null,null];
-function updatePreview(){
-  filmstrip.innerHTML='';
-  photos.forEach((src,i)=>{
-    const frame=document.createElement('div');frame.className='frame';
-    if(src){const img=document.createElement('img');img.src=src;frame.appendChild(img)}
-    else frame.textContent='PHOTO 0'+(i+1);
-    filmstrip.appendChild(frame);
-  });
+startBtn.addEventListener('click',startCamera);
+document.getElementById('flipBtn').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';startCamera()});
+function drawPhoto(){
+ const W=1600,H=900,t=themes[selected];ctx.clearRect(0,0,W,H);ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);
+ const pad=t.w, top=pad, bottom=pad;
+ // Crop camera to landscape 16:9, preserving the center.
+ const vw=video.videoWidth||16,vh=video.videoHeight||9, target=16/9, source=vw/vh;
+ let sx=0,sy=0,sw=vw,sh=vh;
+ if(source>target){sw=vh*target;sx=(vw-sw)/2}else{sh=vw/target;sy=(vh-sh)/2}
+ const x=pad,y=pad,w=W-pad*2,h=H-pad*2;
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+ if(mirror.checked){ctx.translate(W,0);ctx.scale(-1,1);ctx.drawImage(video,sx,sy,sw,sh,W-x-w,y,w,h)}else ctx.drawImage(video,sx,sy,sw,sh,x,y,w,h);
+ ctx.restore();
+ // Elegant frame and small studio caption.
+ ctx.strokeStyle=t.edge;ctx.lineWidth=12;ctx.strokeRect(8,8,W-16,H-16);
+ ctx.strokeStyle=t.accent;ctx.lineWidth=2;ctx.strokeRect(20,20,W-40,H-40);
+ ctx.fillStyle=t.bg;ctx.fillRect(W/2-145,H-37,290,28);
+ ctx.fillStyle=selected==='noir'||selected==='midnight'?'#f1e4e9':'#806b75';
+ ctx.font='500 14px DM Sans';ctx.textAlign='center';ctx.fillText('ÉTOILE  ·  PHOTO STUDIO',W/2,H-18);
+ result.classList.add('show');
 }
-function addPhoto(src){
-  const index=photos.findIndex(p=>!p);
-  if(index===-1){photos=[src,null,null,null]}else photos[index]=src;
-  updatePreview();
-}
-upload.addEventListener('change',e=>{
-  const files=Array.from(e.target.files||[]).slice(0,4);
-  if(!files.length)return;
-  photos=[null,null,null,null];
-  files.forEach((file,i)=>{const reader=new FileReader();reader.onload=()=>{photos[i]=reader.result;updatePreview()};reader.readAsDataURL(file)});
-  statusEl.textContent=`${files.length} foto dipilih.`;
+captureBtn.addEventListener('click',async()=>{
+ if(!stream||busy)return;busy=true;captureBtn.disabled=true;
+ for(let n=3;n>=1;n--){countdown.style.display='flex';countdown.textContent=n;await new Promise(r=>setTimeout(r,1000))}
+ countdown.style.display='none';drawPhoto();captureBtn.disabled=false;busy=false;
 });
-startBtn.addEventListener('click',async()=>{
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-    video.srcObject=stream;captureBtn.disabled=false;stopBtn.disabled=false;
-    statusEl.textContent='Kamera aktif. Tekan “Ambil foto” untuk mengisi frame.';
-  }catch(err){statusEl.textContent='Kamera tidak bisa dibuka. Izinkan akses kamera atau pilih foto dari galeri.'}
-});
-captureBtn.addEventListener('click',()=>{
-  if(!stream)return;
-  const canvas=document.createElement('canvas');
-  const w=video.videoWidth||640,h=video.videoHeight||480;
-  canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(video,0,0,w,h);
-  addPhoto(canvas.toDataURL('image/jpeg',.92));
-  statusEl.textContent=`Foto berhasil diambil (${photos.filter(Boolean).length}/4).`;
-});
-function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}captureBtn.disabled=true;stopBtn.disabled=true}
-stopBtn.addEventListener('click',stopCamera);
-document.getElementById('download').addEventListener('click',()=>{
-  if(!photos.some(Boolean)){statusEl.textContent='Isi minimal satu frame terlebih dahulu.';return}
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  canvas.width=720;canvas.height=1780;
-  ctx.fillStyle='#292326';ctx.fillRect(0,0,720,1780);
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 34px Georgia';ctx.fillText('birthday memories ♡',360,62);
-  const x=78,y0=100,w=564,h=390,gap=22;
-  let loaded=0;
-  photos.forEach((src,i)=>{
-    const y=y0+i*(h+gap);
-    ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
-    if(!src){ctx.fillStyle='#fcecef';ctx.fillRect(x+10,y+10,w-20,h-20);ctx.fillStyle='#c58b95';ctx.font='26px Georgia';ctx.fillText('PHOTO 0'+(i+1),360,y+205);done();return}
-    const img=new Image();
-    img.onload=()=>{
-      const scale=Math.max((w-20)/img.width,(h-20)/img.height);
-      const sw=(w-20)/scale,sh=(h-20)/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
-      ctx.save();ctx.beginPath();ctx.rect(x+10,y+10,w-20,h-20);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x+10,y+10,w-20,h-20);ctx.restore();done();
-    };
-    img.onerror=done;img.src=src;
-  });
-  function done(){loaded++;if(loaded===4){ctx.fillStyle='#f6cbd2';ctx.textAlign='center';ctx.font='24px Georgia';ctx.fillText('made with love  •  happy birthday',360,1750);const a=document.createElement('a');a.download='birthday-photostrip.png';a.href=canvas.toDataURL('image/png');a.click();statusEl.textContent='Photo strip berhasil disimpan! ♡'}}
-});
+document.getElementById('downloadBtn').addEventListener('click',()=>{const a=document.createElement('a');a.download='etoile-photobooth.png';a.href=output.toDataURL('image/png');a.click()});
+setMirror();
 </script>
 </body>
 </html>
